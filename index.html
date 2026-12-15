@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- Tu CSS global -->
 
-<link rel="stylesheet" href="css/site.css?v=20261214-hot1">
+<link rel="stylesheet" href="css/site.css?v=20261214-hot2-0">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -349,460 +349,82 @@
       </div>
     </section>
 
-    <!-- LIGHTBOX (AJUSTE 2: Fullscreen Gallery) -->
-    <div id="lightbox" class="fixed inset-0 z-[100] bg-black hidden flex justify-center items-center opacity-0 transition-opacity duration-300">
-        <!-- Close Button -->
-        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-lux-gold z-50 p-2">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <!-- Navigation Buttons (Desktop) -->
-        <button onclick="prevImage()" class="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-lux-gold text-5xl font-thin p-4 z-50 hidden md:block"><i class="fa-solid fa-arrow-left-long"></i></button>
-        <button onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-lux-gold text-5xl font-thin p-4 z-50 hidden md:block"><i class="fa-solid fa-arrow-right-long"></i></button>
-
-        <!-- Main Image Container -->
-        <div class="relative w-full h-full flex items-center justify-center">
-            <img id="lightbox-img" src="" class="max-w-full max-h-full object-contain pointer-events-auto shadow-2xl">
-            
-            
-		 <!-- Caption -->
-            <div class="absolute bottom-10 left-0 w-full text-center pointer-events-none">
-                <p id="lightbox-caption" class="text-xl font-serif italic text-white drop-shadow-lg"></p>
-                <p class="text-lux-gold text-[10px] tracking-[0.3em] uppercase mt-2">Desliza para ver más</p>
-            </div>
+    <!-- HOT CASTING: visor interactivo -->
+    <div id="lightbox" class="casting-viewer hidden opacity-0" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true">
+      <div class="viewer-top"><span>SHyM / HOT CASTING</span><button type="button" id="viewer-close" onclick="closeLightbox()" aria-label="Cerrar perfil">×</button></div>
+      <div class="viewer-stage" id="viewer-stage">
+        <img id="lightbox-img" alt="" draggable="false">
+        <span id="viewer-flash" aria-hidden="true">♥</span>
+      </div>
+      <div class="viewer-bottom">
+        <p id="lightbox-caption"></p>
+        <p class="viewer-hint">Doble tap si te gusta · Desliza para explorar</p>
+        <div class="viewer-actions">
+          <button type="button" class="viewer-arrow" onclick="prevImage()" aria-label="Perfil anterior">‹</button>
+          <button type="button" id="viewer-like" aria-pressed="false" aria-label="Añadir a favoritos"><span class="viewer-heart" aria-hidden="true">♡</span><span id="viewer-like-label">ME GUSTA</span></button>
+          <button type="button" class="viewer-arrow" onclick="nextImage()" aria-label="Perfil siguiente">›</button>
         </div>
+        <p id="viewer-count" class="count-pill" role="status" aria-live="polite"><span class="count-main">0 / 5</span><span class="count-sub">seleccionados</span></p>
+        <a id="viewer-send" href="#contact" target="_blank" rel="noopener" aria-disabled="true">Consultar selección por WhatsApp</a>
+      </div>
     </div>
 
-    <!-- PACKAGES SECTION (Click to Reveal + Full Content) -->
-    <section id="packages" class="py-32 bg-[#050505] text-white relative border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="text-center mb-16">
-                 <span class="text-lux-gold text-xs font-bold tracking-[0.4em] uppercase mb-4 block">Nuestra Colección</span>
-                 <!-- AJUSTE 1: Títulos responsivos -->
-                 <h2 class="text-4xl md:text-7xl font-serif text-white mb-10">PAQUETES</h2>
-				 <!-- Texto alineado a la izquierda (dentro del mismo contenedor) -->
-<div class="flex justify-start">
-  <p class="text-gray-500 text-sm max-w-xl mt-2 mb-6 text-left pl-1 md:pl-0">
-    Selecciona una categoría y una tarjeta para ver lo que incluye.
-  </p>
-</div>
-                     <div class="text-white/50 text-xs uppercase tracking-widest"></div>
-                 <!-- Tabs -->
-                 <div class="flex justify-center flex-wrap gap-8 border-b border-white/10 pb-0">
-                    <button onclick="switchTab('ellos')" id="tab-ellos" class="tab-btn active text-sm md:text-xl font-serif italic tracking-widest uppercase">Ellos</button>
-                    <button onclick="switchTab('ellas')" id="tab-ellas" class="tab-btn text-sm md:text-xl font-serif italic tracking-widest uppercase">Ellas</button>
-                    <button onclick="switchTab('mixto')" id="tab-mixto" class="tab-btn text-sm md:text-xl font-serif italic tracking-widest uppercase">Mixto</button>
-                 </div>
-            </div>
-
-            <!-- Content Container -->
-            <div id="package-details-container" class="min-h-[600px]">
-                
-                <!-- === TAB ELLOS === -->
-                <div id="details-ellos" class="fade-enter fade-enter-active grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    
-                    <!-- Card 1 -->
-                    <div class="card-reveal group h-[550px] cursor-pointer" onclick="toggleCard(this)">
-                        <img src="img/ellos/paq1.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon">$2,000</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-white/30 bg-black/60 text-white flex items-center justify-center text-xl hover:bg-white hover:text-black">+</button></div>
-                        
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Sencillo</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete 1</h3>
-                        </div>
-
-                        <div class="info-panel">
-                            <h4 class="text-2xl font-serif italic text-white mb-2">Sencillo</h4>
-                            <div class="w-10 h-[2px] bg-lux-gold mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 Stripper Profesional</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 hora show continuo</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show baile sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show muy dinámico</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Animación evento</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> (3) Concurso y Juegos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Fotos con Stripper</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Vestuario fantasía</li>
-                            </ul>
-  
-                            
-						   <a href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener"
-						   class="whatsapp-link  w-full py-4 bg-white text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-lux-gold transition-colors">Reservar</a>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 (VIP) -->
-                    <div class="card-reveal group h-[550px] cursor-pointer border-lux-gold shadow-glow-gold" onclick="toggleCard(this)">
-                        <img src="img/ellos/paq2.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon price-ribbon-red">$3,500</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-lux-gold bg-black/60 text-lux-gold flex items-center justify-center text-xl hover:bg-lux-gold hover:text-black">+</button></div>
-                        
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Doble o Nada</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete 2</h3>
-                        </div>
-
-                        <div class="info-panel border-t-2 border-lux-gold">
-                            <h4 class="text-2xl font-serif italic text-lux-gold mb-2">Doble o Nada</h4>
-                            <div class="w-10 h-[2px] bg-lux-red mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> 2 Strippers Profesionales</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> 1 hr 15 min show continuo</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Show baile sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Show muy dinámico</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Animación del evento</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> (6) Concurso y Juegos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Fotos con el Stripper</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Vestuario de fantasía</li>
-                            </ul>
-                            <a href="#" target="_blank" rel="noopener"
-							class="w-full py-4 bg-lux-gold text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors whatsapp-link"  data-phone="525520737605">Reservar</a>
-                           
-						</div>
-                    </div>
-
-                     <!-- Card 3 -->
-                     <div class="card-reveal group h-[550px] cursor-pointer" onclick="toggleCard(this)">
-                        <img src="img/ellos/paq3.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon">$4,500</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-white/30 bg-black/60 text-white flex items-center justify-center text-xl hover:bg-white hover:text-black">+</button></div>
-                        
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Los 3 Mosqueteros</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete 3</h3>
-                        </div>
-
-                        <div class="info-panel">
-                            <h4 class="text-2xl font-serif italic text-white mb-2">3 Mosqueteros</h4>
-                            <div class="w-10 h-[2px] bg-lux-gold mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 3 Strippers Profesionales</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 hr 30 min de show continuo</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show baile sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show muy dinámico</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Animación del evento</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> (8) Concurso y Juegos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Fotos con el Stripper</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Vestuario de Fantasía</li>
-							</ul>
-                            <a href="#"
-								data-phone="525520737605"
-								target="_blank"
-								rel="noopener"class="w-full py-4 bg-white text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-lux-gold transition-colors whatsapp-link" >Reservar</a>
-                        </div>
-                    </div>
-
-                    <!-- Card 4 -->
-                     <div class="card-reveal group h-[550px] cursor-pointer" onclick="toggleCard(this)">
-                        <img src="img/ellos/paq4.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon">$3,500</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-white/30 bg-black/60 text-white flex items-center justify-center text-xl hover:bg-white hover:text-black">+</button></div>
-                        
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Animador Profesional</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete Rías</h3>
-                        </div>
-
-                        <div class="info-panel">
-                            <h4 class="text-2xl font-serif italic text-white mb-2">Animador Profesional</h4>
-                            <div class="w-10 h-[2px] bg-lux-gold mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 Stripper (Hombre o Mujer)</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 Animador (animando el evento en todo momento)</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 hr 30 min show</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show de Animación 100% profesionales</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show de baile sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Juegos, concursos y dinámicas</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Fotografías con el striper</li>
-							    <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Vestuario profesional</li>
-							    <li class="flex gap-2"><i class="fa-solid fa-star text-lux-gold"></i> CHICA O CHICO EXTRA $1500</li>
-							</ul>
-                            <a href="#"
-								data-phone="525520737605"
-								target="_blank"
-   rel="noopener"class="w-full py-4 bg-white text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-lux-gold transition-colors whatsapp-link">Reservar</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- === TAB ELLAS (Hidden) === -->
-                <div id="details-ellas" class="hidden-view fade-enter grid grid-cols-1 md:grid-cols-3 gap-4">
-                     <!-- Card 1 -->
-                     <div class="card-reveal group h-[550px] cursor-pointer" onclick="toggleCard(this)">
-                        <img src="img/ellas/paq1.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon">$2,000</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-white/30 bg-black/60 text-white flex items-center justify-center text-xl hover:bg-white hover:text-black">+</button></div>
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Sencillo</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete 1</h3>
-                        </div>
-                        <div class="info-panel">
-                            <h4 class="text-2xl font-serif italic text-white mb-2">Sencillo</h4>
-                            <div class="w-10 h-[2px] bg-lux-gold mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 Stripper Mujer Profesional</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 45 min de show continuo</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show de baile sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show muy dinámico</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Animación del evento</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> (2)Concurso y Juegos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Fotografías con la Stripper</li>
-                            </ul>
-                            <a href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener" class="w-full py-4 bg-white text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-lux-gold transition-colors whatsapp-link">Reservar</a>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="card-reveal group h-[550px] cursor-pointer border-lux-gold shadow-glow-gold" onclick="toggleCard(this)">
-                        <img src="img/ellas/paq2.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon price-ribbon-red">$3,500</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-lux-gold bg-black/60 text-lux-gold flex items-center justify-center text-xl hover:bg-lux-gold hover:text-black">+</button></div>
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Doble o Nada</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete 2</h3>
-                        </div>
-                        <div class="info-panel border-t-2 border-lux-gold">
-                            <h4 class="text-2xl font-serif italic text-lux-gold mb-2">Doble o Nada</h4>
-                            <div class="w-10 h-[2px] bg-lux-red mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> 2 Strippers Mujeres Profesionales</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> 1 hora de show continuo</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Show de Baile Sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Show muy dinámico</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Animación del Evento</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> (4)Concursos y Juegos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-star text-lux-red"></i> Fotografías con las Strippers</li>
-                            </ul>
-                            <a href="href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener" class="w-full py-4 bg-lux-gold text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors whatsapp-link">Reservar</a>
-                        </div>
-                    </div>
-
-                     <!-- Card 3 -->
-                     <div class="card-reveal group h-[550px] cursor-pointer" onclick="toggleCard(this)">
-                        <img src="img/ellas/paq3.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon">$4,500</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-white/30 bg-black/60 text-white flex items-center justify-center text-xl hover:bg-white hover:text-black">+</button></div>
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Las 3 Mosqueteras</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete 3</h3>
-                        </div>
-                        <div class="info-panel">
-                            <h4 class="text-2xl font-serif italic text-white mb-2">Las 3 Mosqueteras</h4>
-                            <div class="w-10 h-[2px] bg-lux-gold mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 3 Strippers Mujeres Profesionales</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 hr 15 min de show continuo</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show de Baile Sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show muy dinámico</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Animación del Evento</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> (6) Concursos y Juegos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Fotografías con las strippers</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Vestuario de fantasía</li>
-                            </ul>
-                            <a href="href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener" class="w-full py-4 bg-white text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-lux-gold transition-colors whatsapp-link">Reservar</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- === TAB MIXTO (Hidden) === -->
-                 <div id="details-mixto" class="hidden-view fade-enter grid grid-cols-1 md:grid-cols-3 gap-4">
-                     <!-- Card 1 -->
-                     <div class="card-reveal group h-[550px] cursor-pointer" onclick="toggleCard(this)">
-                        <img src="img/mixto/paq1.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon">$3,500</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-white/30 bg-black/60 text-white flex items-center justify-center text-xl hover:bg-white hover:text-black">+</button></div>
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Despedida Mixta</span>
-                            <h3 class="text-3xl font-serif text-white italic">Paquete 1</h3>
-                        </div>
-                        <div class="info-panel">
-                            <h4 class="text-2xl font-serif italic text-white mb-2">Despedida Mixta</h4>
-                            <div class="w-10 h-[2px] bg-lux-gold mb-6"></div>
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 2 Strippers Profesionales 1 Hombre y 1 Mujer</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> 1 hora de show continuo</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show de Baile Sensual</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show muy dinámico</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Animación del evento</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> (3) Concursos y Juegos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Fotografías con los Strippers</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Vestuario fantasía</li>
-                            </ul>
-                            <a href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener" class="w-full py-4 bg-white text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-lux-gold transition-colors whatsapp-link">Reservar</a>
-                        </div>
-                    </div>
-
-                    <!-- Card 2 -->
-                    <div class="card-reveal group h-[550px] cursor-pointer" onclick="toggleCard(this)">
-                        <img src="img/mixto/paq2.webp" class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700">
-                        <div class="price-ribbon">$4,500</div>
-                        <div class="absolute top-4 left-4 z-30"><button class="toggle-btn w-10 h-10 rounded-full border border-white/30 bg-black/60 text-white flex items-center justify-center text-xl hover:bg-white hover:text-black">+</button></div>
-                        <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-                            <span class="text-lux-gold text-[10px] uppercase tracking-[0.2em] font-bold">Comedia</span>
-                            <h3 class="text-3xl font-serif text-white italic">Payaso y Bombón</h3>
-                        </div>
-                        <div class="info-panel">
-                            <h4 class="text-2xl font-serif italic text-white mb-2">Payaso y Bombón</h4>
-                            <div class="w-10 h-[2px] bg-lux-gold mb-6"></div>
-											 <div class="mb-4 border-b border-gray-700 pb-3 space-y-3">
-					  <!-- Opción 1 -->
-					  <div class="flex items-start justify-between">
-						<div>
-						  <p class="text-xs font-bold uppercase text-gray-300">Payaso y 1 Stripper</p>
-						  <p class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">
-							(1 Hora 45 min) · (Hombre o Mujer)
-						  </p>
-						</div>
-						<span class="text-lux-gold text-xs font-bold">$4,500</span>
-					  </div>
-
-					  <!-- Opción 2 -->
-					  <div class="flex items-start justify-between">
-						<div>
-						  <p class="text-xs font-bold uppercase text-lux-red">Payaso + 2 Strippers</p>
-						  <p class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">
-							(2 horas) · (Hombres, Mujeres o Mixto)
-						  </p>
-						</div>
-						<span class="text-lux-red text-xs font-bold">$6,000</span>
-					  </div>
-					</div>
- 
-						  
-						  
-                            <ul class="text-xs text-gray-300 space-y-3 mb-8 font-medium">
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Rutina con improvisación y doble sentido 100% profesional para adultos</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Bastante Diversión</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Trato cordial y respetuoso</li>
-                                <li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Animación del evento 100% profesional</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Show con baile sensual</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Juegos, concursos y dinámicas</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Interacción con l@s festejad@s e invitad@s</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Caracterización con vestuario profesional</li>
-								<li class="flex gap-2"><i class="fa-solid fa-check text-lux-gold"></i> Música para ambientar</li>
-                            </ul>
-                            <a href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener" class="w-full py-4 bg-white text-black text-center text-xs font-bold uppercase tracking-widest hover:bg-lux-gold transition-colors whatsapp-link">Reservar</a>
-                        </div>
-                    </div>
-
-                     <!-- Card 3 -->
-					 <!-- Card 3 (Fiesta Móvil / Bus Party) -->
-					<div class="card-reveal group h-[550px] cursor-pointer border-lux-red shadow-glow-red" onclick="toggleCard(this)">
-					  <img src="img/mixto/paq3.webp"
-						   class="w-full h-full object-cover object-top filter brightness-75 group-hover:brightness-100 transition-all duration-700"
-						   alt="Fiesta Móvil - Bus Party">
-
-					  <div class="price-ribbon bg-lux-red text-white">$12,000</div>
-
-					  <div class="absolute top-4 left-4 z-30">
-						<button class="toggle-btn w-10 h-10 rounded-full border border-lux-red bg-black/60 text-lux-red flex items-center justify-center text-xl hover:bg-lux-red hover:text-white">
-						  +
-						</button>
-					  </div>
-
-					  <div class="absolute bottom-6 left-6 z-10 pointer-events-none">
-						<span class="text-lux-red text-[10px] uppercase tracking-[0.2em] font-bold">Exclusive</span>
-						<h3 class="text-3xl font-serif text-white italic">Fiesta Móvil</h3>
-					  </div>
-
-					  <div class="info-panel border-t-2 border-lux-red">
-						<h4 class="text-2xl font-serif italic text-lux-red mb-2">Bus Party</h4>
-						<div class="w-10 h-[2px] bg-white mb-6"></div>
-
-						<!-- TEXTO "HAZ TU FIESTA..." -->
-						<div class="mb-5">
-						  <h5 class="text-xl md:text-2xl font-bold text-white leading-tight">
-							¡Haz de tu fiesta algo diferente e inolvidable!
-						  </h5>
-						  <p class="text-sm text-gray-300 mt-2">
-							recorriendo las principales avenidas de la ciudad de México
-						  </p>
-						  <p class="text-xs text-lux-red mt-2 font-semibold">
-							(Incluye show con 1 striper) Opcional
-						  </p>
-						</div>
-
-						<div class="mb-4 text-xs font-bold uppercase text-gray-400 border-b border-gray-700 pb-2">
-						  <p class="flex justify-between">30 Personas <span class="text-lux-red">$12,000</span></p>
-						  <p class="flex justify-between mt-1">45 Personas <span>$15,000</span></p>
-						</div>
-
-						<ul class="text-xs text-gray-300 space-y-2 mb-6 font-medium">
-						  <li class="flex gap-2"><i class="fa-solid fa-bus text-lux-red"></i> 5 hrs de servicio</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-music text-lux-red"></i> Capacidad para 30 y 45 personas</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-glass-cheers text-lux-red"></i> Iluminación en piso y toldo</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-user-tie text-lux-red"></i> 10 refrescos de 3 litros</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-location-dot text-lux-red"></i> 50 vasos fiesta fluorescentes</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-location-dot text-lux-red"></i> 2 bolsas de hielo</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-location-dot text-lux-red"></i> Un mesero</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-location-dot text-lux-red"></i> Un dj que ambientará tu fiesta al gusto y estilo que quieras</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-location-dot text-lux-red"></i> Karaoke</li>
-						  <li class="flex gap-2"><i class="fa-solid fa-location-dot text-lux-red"></i> Punto de partida a elegir</li>
-						</ul>
-
-						<p class="text-[9px] text-gray-500 mb-4">* Bebidas alcohólicas van por cuenta del cliente.</p>
-
-						<a href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener"
-						   class="w-full py-4 bg-lux-red text-white text-center text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-lux-red transition-colors whatsapp-link">
-						  Reservar
-						</a>
-					  </div>
-					</div>
-
-			 
-				 </div>
-
-            </div>
-			
-			<div class="mt-16 border-t border-white/10 pt-12">
-			  <h3 class="text-2xl md:text-3xl font-serif italic text-white mb-4">¿Qué incluye la contratación?</h3>
-
-			  <p class="text-gray-400 leading-relaxed max-w-3xl">
-				Los paquetes incluyen talento profesional, dinámica y animación del evento, vestuario temático (según paquete) y opción de fotos.
-				La reserva se aparta con anticipo y se confirma fecha, zona y tipo de evento. Servicio exclusivo para mayores de edad (+18).
-			  </p>
-
-			  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
-				<div class="border border-white/10 p-6 bg-black/20">
-				  <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Reserva</p>
-				  <p class="text-gray-300 text-sm">Anticipo para apartar fecha. Confirmación por WhatsApp.</p>
-				</div>
-
-				<div class="border border-white/10 p-6 bg-black/20">
-				  <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Zonas</p>
-				  <p class="text-gray-300 text-sm">Ciudad de México, Estado de México, Toluca, Pachuca y Puebla (otras ciudades previa cotización).</p>
-				</div>
-
-				<div class="border border-white/10 p-6 bg-black/20">
-				  <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2">Reglas</p>
-				  <p class="text-gray-300 text-sm">Entretenimiento adulto. No incluye actividades fuera de lo pactado.</p>
-				</div>
-			  </div>
-			</div>
-
-    </section>
+    <!-- VEGAS: paquetes y promociones -->
+<section id="packages" class="vegas-packages" aria-labelledby="vegas-title">
+ <div class="vegas-wrap">
+  <header class="vegas-heading"><p class="hot-kicker">SHyM / THE SHOW EXPERIENCE</p><h2 id="vegas-title">EL SHOW <em>QUE TÚ ELIGES</em></h2><p>Paquetes para encender tu fiesta. Elige una categoría, explora el contenido y consulta disponibilidad.</p></header>
+  <nav class="vegas-tabs" aria-label="Categorías de paquetes"><button type="button" id="tab-ellos" aria-pressed="true" onclick="switchTab('ellos')">ELLOS</button><button type="button" id="tab-ellas" aria-pressed="false" onclick="switchTab('ellas')">ELLAS</button><button type="button" id="tab-mixto" aria-pressed="false" onclick="switchTab('mixto')">MIXTO</button></nav>
+  <div id="package-details-container"><div id="details-ellos" class="vegas-grid vegas-ellos" ><article class="vegas-card" data-package="Ellos — Sencillo">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/ellos-1.webp" data-poster-title="Ellos — Sencillo" aria-label="Ampliar imagen de Ellos — Sencillo"><img src="img/hot/paquetes/ellos-1.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellos — Sencillo: $2,000. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 1</p><h3>Sencillo</h3><p class="vegas-price">$2,000 <small>MXN</small></p><p class="vegas-summary">1 artista · 1 hora</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>1 Stripper Profesional</li><li>1 hora show continuo</li><li>Show baile sensual</li><li>Show muy dinámico</li><li>Animación evento</li><li>(3) Concurso y Juegos</li><li>Fotos con Stripper</li><li>Vestuario fantasía</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellos — Sencillo ($2,000 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Ellos — Doble o Nada">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/ellos-2.webp" data-poster-title="Ellos — Doble o Nada" aria-label="Ampliar imagen de Ellos — Doble o Nada"><img src="img/hot/paquetes/ellos-2.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellos — Doble o Nada: $3,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 2</p><h3>Doble o Nada</h3><p class="vegas-price">$3,500 <small>MXN</small></p><p class="vegas-summary">2 artistas · 1 h 15 min</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>2 Strippers Profesionales</li><li>1 hr 15 min show continuo</li><li>Show baile sensual</li><li>Show muy dinámico</li><li>Animación del evento</li><li>(6) Concurso y Juegos</li><li>Fotos con el Stripper</li><li>Vestuario de fantasía</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellos — Doble o Nada ($3,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Ellos — Los Tres Mosqueteros">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/ellos-3.webp" data-poster-title="Ellos — Los Tres Mosqueteros" aria-label="Ampliar imagen de Ellos — Los Tres Mosqueteros"><img src="img/hot/paquetes/ellos-3.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellos — Los Tres Mosqueteros: $4,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 3</p><h3>Los Tres Mosqueteros</h3><p class="vegas-price">$4,500 <small>MXN</small></p><p class="vegas-summary">3 artistas · 1 h 30 min</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>3 Strippers Profesionales</li><li>1 hr 30 min de show continuo</li><li>Show baile sensual</li><li>Show muy dinámico</li><li>Animación del evento</li><li>(8) Concurso y Juegos</li><li>Fotos con el Stripper</li><li>Vestuario de Fantasía</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellos — Los Tres Mosqueteros ($4,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Ellos — Paquete Rías">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/rias.webp" data-poster-title="Ellos — Paquete Rías" aria-label="Ampliar imagen de Ellos — Paquete Rías"><img src="img/hot/paquetes/rias.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellos — Paquete Rías: $3,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">ESPECIAL</p><h3>Paquete Rías</h3><p class="vegas-price">$3,500 <small>MXN</small></p><p class="vegas-summary">1 artista + 1 animador · 1 h 30 min</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>1 Stripper (Hombre o Mujer)</li><li>1 Animador (animando el evento en todo momento)</li><li>1 hr 30 min show</li><li>Show de Animación 100% profesionales</li><li>Show de baile sensual</li><li>Juegos, concursos y dinámicas</li><li>Fotografías con el striper</li><li>Vestuario profesional</li><li>CHICA O CHICO EXTRA $1500</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellos — Paquete Rías ($3,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article></div><div id="details-ellas" class="vegas-grid vegas-ellas" hidden><article class="vegas-card" data-package="Ellas — Sencillo">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/ellas-1.webp" data-poster-title="Ellas — Sencillo" aria-label="Ampliar imagen de Ellas — Sencillo"><img src="img/hot/paquetes/ellas-1.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellas — Sencillo: $2,000. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 1</p><h3>Sencillo</h3><p class="vegas-price">$2,000 <small>MXN</small></p><p class="vegas-summary">1 artista · 45 min</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>1 Stripper Mujer Profesional</li><li>45 min de show continuo</li><li>Show de baile sensual</li><li>Show muy dinámico</li><li>Animación del evento</li><li>(2)Concurso y Juegos</li><li>Fotografías con la Stripper</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellas — Sencillo ($2,000 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Ellas — Doble o Nada">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/ellas-2.webp" data-poster-title="Ellas — Doble o Nada" aria-label="Ampliar imagen de Ellas — Doble o Nada"><img src="img/hot/paquetes/ellas-2.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellas — Doble o Nada: $3,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 2</p><h3>Doble o Nada</h3><p class="vegas-price">$3,500 <small>MXN</small></p><p class="vegas-summary">2 artistas · 1 hora</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>2 Strippers Mujeres Profesionales</li><li>1 hora de show continuo</li><li>Show de Baile Sensual</li><li>Show muy dinámico</li><li>Animación del Evento</li><li>(4)Concursos y Juegos</li><li>Fotografías con las Strippers</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellas — Doble o Nada ($3,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Ellas — Las Tres Mosqueteras">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/ellas-3.webp" data-poster-title="Ellas — Las Tres Mosqueteras" aria-label="Ampliar imagen de Ellas — Las Tres Mosqueteras"><img src="img/hot/paquetes/ellas-3.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellas — Las Tres Mosqueteras: $4,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 3</p><h3>Las Tres Mosqueteras</h3><p class="vegas-price">$4,500 <small>MXN</small></p><p class="vegas-summary">3 artistas · 1 h 15 min</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>3 Strippers Mujeres Profesionales</li><li>1 hr 15 min de show continuo</li><li>Show de Baile Sensual</li><li>Show muy dinámico</li><li>Animación del Evento</li><li>(6) Concursos y Juegos</li><li>Fotografías con las strippers</li><li>Vestuario de fantasía</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellas — Las Tres Mosqueteras ($4,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Ellas — Paquete Rías">
+ <button class="vegas-art" type="button" data-poster="img/hot/paquetes/rias.webp" data-poster-title="Ellas — Paquete Rías" aria-label="Ampliar imagen de Ellas — Paquete Rías"><img src="img/hot/paquetes/rias.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ellas — Paquete Rías: $3,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">ESPECIAL</p><h3>Paquete Rías</h3><p class="vegas-price">$3,500 <small>MXN</small></p><p class="vegas-summary">1 artista + 1 animador · 1 h 30 min</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>1 Stripper (Hombre o Mujer)</li><li>1 Animador (animando el evento en todo momento)</li><li>1 hr 30 min show</li><li>Show de Animación 100% profesionales</li><li>Show de baile sensual</li><li>Juegos, concursos y dinámicas</li><li>Fotografías con el striper</li><li>Vestuario profesional</li><li>CHICA O CHICO EXTRA $1500</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellas — Paquete Rías ($3,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article></div><div id="details-mixto" class="vegas-grid vegas-mixto" hidden><article class="vegas-card" data-package="Mixto — Despedida Mixta">
+ <button class="vegas-art" type="button" data-poster="img/mixto/paq1.webp" data-poster-title="Mixto — Despedida Mixta" aria-label="Ampliar imagen de Mixto — Despedida Mixta"><img src="img/mixto/paq1.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mixto — Despedida Mixta: $3,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 1</p><h3>Despedida Mixta</h3><p class="vegas-price">$3,500 <small>MXN</small></p><p class="vegas-summary">1 hombre + 1 mujer · 1 hora</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>2 Strippers Profesionales 1 Hombre y 1 Mujer</li><li>1 hora de show continuo</li><li>Show de Baile Sensual</li><li>Show muy dinámico</li><li>Animación del evento</li><li>(3) Concursos y Juegos</li><li>Fotografías con los Strippers</li><li>Vestuario fantasía</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Mixto — Despedida Mixta ($3,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Mixto — Payaso y Bombón">
+ <button class="vegas-art" type="button" data-poster="img/mixto/paq2.webp" data-poster-title="Mixto — Payaso y Bombón" aria-label="Ampliar imagen de Mixto — Payaso y Bombón"><img src="img/mixto/paq2.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mixto — Payaso y Bombón: Desde $4,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">EXPERIENCIA MIXTA</p><h3>Payaso y Bombón</h3><p class="vegas-price">Desde $4,500 <small>MXN</small></p><p class="vegas-summary">Payaso + 1 o 2 artistas</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><p>Payaso + 1 stripper (hombre o mujer), 1 h 45 min: $4,500.</p><p>Payaso + 2 strippers (hombres, mujeres o mixto), 2 horas: $6,000.</p><ul><li>Rutina con improvisación y doble sentido 100% profesional para adultos</li><li>Bastante Diversión</li><li>Trato cordial y respetuoso</li><li>Animación del evento 100% profesional</li><li>Show con baile sensual</li><li>Juegos, concursos y dinámicas</li><li>Interacción con l@s festejad@s e invitad@s</li><li>Caracterización con vestuario profesional</li><li>Música para ambientar</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Mixto — Payaso y Bombón (Desde $4,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Mixto — Fiesta Móvil">
+ <button class="vegas-art" type="button" data-poster="img/mixto/paq3.webp" data-poster-title="Mixto — Fiesta Móvil" aria-label="Ampliar imagen de Mixto — Fiesta Móvil"><img src="img/mixto/paq3.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mixto — Fiesta Móvil: Desde $12,000. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <div class="vegas-card-body"><p class="vegas-card-kicker">EXPERIENCIA MIXTA</p><h3>Fiesta Móvil</h3><p class="vegas-price">Desde $12,000 <small>MXN</small></p><p class="vegas-summary">30 o 45 personas · 5 horas</p>
+ <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><p>Recorrido por las principales avenidas de la Ciudad de México. Show con 1 stripper opcional.</p><p>30 personas: $12,000 · 45 personas: $15,000.</p><ul><li>5 hrs de servicio</li><li>Capacidad para 30 y 45 personas</li><li>Iluminación en piso y toldo</li><li>10 refrescos de 3 litros</li><li>50 vasos fiesta fluorescentes</li><li>2 bolsas de hielo</li><li>Un mesero</li><li>Un dj que ambientará tu fiesta al gusto y estilo que quieras</li><li>Karaoke</li><li>Punto de partida a elegir</li><li>Bebidas alcohólicas por cuenta del cliente.</li></ul></div></details>
+ <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Mixto — Fiesta Móvil (Desde $12,000 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article></div></div>
+  <p class="vegas-note">Precios en MXN aplicables a CDMX y Zona Metropolitana. Otras ubicaciones previa cotización. Exclusivo para mayores de edad (+18).</p>
+  <section id="promos" class="vegas-promos" aria-labelledby="promo-title"><header class="vegas-heading"><p class="hot-kicker">BENEFICIOS VIP</p><h2 id="promo-title">PROMOS <em>QUE ENCIENDEN</em></h2><p>Consulta las promociones y elige la que mejor se adapte a tu evento.</p></header><div class="vegas-promo-grid"><article class="vegas-promo"><span class="promo-spark" aria-hidden="true">✦</span><p class="promo-value">−15%</p><h3>RESERVA ANTICIPADA</h3><p>Agenda tu evento con un mes de anticipación.</p><a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero informes sobre el 15% de descuento por reservar con un mes de anticipación." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar promoción</a></article><article class="vegas-promo"><span class="promo-spark" aria-hidden="true">✦</span><p class="promo-value">+20 MIN</p><h3>LUNES A JUEVES</h3><p>Te regalamos 20 minutos adicionales de show.</p><a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero informes sobre la promoción de 20 minutos extra de lunes a jueves." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar promoción</a></article><article class="vegas-promo"><span class="promo-spark" aria-hidden="true">✦</span><p class="promo-value">$1,000</p><h3>SERVICIO EXPRÉS</h3><p>Show de 3 canciones.</p><a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero informes sobre el servicio exprés de $1,000 MXN (3 canciones)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar promoción</a></article></div></section>
+  <div class="vegas-terms"><h3>¿Qué incluye la contratación?</h3><p>Talento profesional, dinámica y animación del evento, vestuario temático según paquete y opción de fotos. La reserva se aparta con anticipo y se confirma fecha, zona y tipo de evento por WhatsApp. Entretenimiento adulto; no incluye actividades fuera de lo pactado.</p></div>
+ </div>
+</section>
+<dialog id="vegas-poster-dialog" class="vegas-poster-dialog" aria-labelledby="vegas-poster-caption"><div class="vegas-dialog-top"><p id="vegas-poster-caption"></p><button type="button" id="vegas-poster-close" aria-label="Cerrar imagen">×</button></div><img id="vegas-poster-image" alt=""><p class="vegas-dialog-hint">Imagen completa del paquete</p></dialog>
 
     <!-- NEW VIDEOS SECTION (Cinema Scope - Switcher) -->
   <!-- VIDEOS SECTION (Playlist 20) -->
@@ -953,29 +575,8 @@
         </p>
       </div>
 
-      <!-- Col 2: Promociones -->
-      <div class="p-10 text-center hover:bg-black transition-colors group">
-        <i class="fa-solid fa-star text-3xl text-gray-600 group-hover:text-lux-red mb-6 transition-colors"></i>
-
-        <h3 class="text-xl font-serif italic mb-2">Promociones</h3>
-        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-6">Beneficios VIP</p>
-
-        <ul class="text-sm space-y-3 font-light text-gray-300 leading-relaxed">
-          <li>
-            <span class="text-white font-semibold">-15% de descuento</span>
-            <span class="text-gray-400"> si agendas tu evento con 1 mes de anticipación.</span>
-          </li>
-          <li>
-            <span class="text-lux-gold font-semibold">Lunes a Jueves</span>
-            <span class="text-gray-400"> te regalamos </span>
-            <span class="text-white font-semibold">+20 min</span>
-            <span class="text-gray-400"> de show.</span>
-          </li>
-          <li class="text-gray-400 pt-2 border-t border-lux-gold/15">
-            Servicio exprés: <span class="text-white font-semibold">$1,000</span> (3 canciones)
-          </li>
-        </ul>
-      </div>
+      <!-- Promociones: acceso a la nueva sección -->
+      <div class="p-10 text-center hover:bg-black transition-colors group"><i class="fa-solid fa-star text-3xl text-lux-gold mb-6" aria-hidden="true"></i><h3 class="text-xl font-serif italic mb-2">Promociones</h3><p class="text-sm text-gray-400 mb-4">Consulta los beneficios VIP.</p><a href="#promos" class="text-lux-gold font-bold underline">Ver promociones</a></div>
 
       <!-- Col 3: Garantía -->
       <div class="p-10 text-center hover:bg-black transition-colors group">
@@ -1297,7 +898,7 @@
 		</div>
 
   
-   <script src="js/site.js?v=20261214-hot1"></script>
+   <script src="js/site.js?v=20261214-hot2-0"></script>
 	
 </body>
 </html>

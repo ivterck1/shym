@@ -15,27 +15,26 @@
 
         // --- Package Tabs & Cards ---
         function switchTab(tabName) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'text-lux-gold', 'border-b-2', 'border-lux-gold'));
-            const activeBtn = document.getElementById('tab-' + tabName);
-            activeBtn.classList.add('active', 'text-lux-gold', 'border-b-2', 'border-lux-gold');
-            activeBtn.classList.remove('text-gray-600');
-
-            ['ellos', 'ellas', 'mixto'].forEach(t => {
-                document.getElementById('details-' + t).classList.add('hidden-view');
-                document.getElementById('details-' + t).classList.remove('fade-enter-active');
-            });
-            const selectedView = document.getElementById('details-' + tabName);
-            selectedView.classList.remove('hidden-view');
-            void selectedView.offsetWidth; 
-            selectedView.classList.add('fade-enter-active');
+          if(!['ellos','ellas','mixto'].includes(tabName)) return;
+          ['ellos','ellas','mixto'].forEach(t=>{
+            document.getElementById('tab-'+t).setAttribute('aria-pressed',String(t===tabName));
+            document.getElementById('details-'+t).hidden=t!==tabName;
+          });
+          track('package_category',{category:tabName});
         }
-
-        function toggleCard(card) {
-            document.querySelectorAll('.card-reveal').forEach(c => {
-                if(c !== card) c.classList.remove('active');
-            });
-            card.classList.toggle('active');
-        }
+        const posterDialog=document.getElementById('vegas-poster-dialog');
+        const posterImage=document.getElementById('vegas-poster-image');
+        let posterTrigger=null, posterPreviousOverflow='';
+        document.querySelectorAll('[data-poster]').forEach(button=>button.addEventListener('click',()=>{
+          posterTrigger=button; posterPreviousOverflow=document.body.style.overflow;
+          posterImage.src=button.dataset.poster; posterImage.alt=button.dataset.posterTitle;
+          document.getElementById('vegas-poster-caption').textContent=button.dataset.posterTitle;
+          posterDialog.showModal(); document.body.style.overflow='hidden';
+          track('package_poster_open',{package_name:button.dataset.posterTitle});
+        }));
+        document.getElementById('vegas-poster-close').addEventListener('click',()=>posterDialog.close());
+        posterDialog.addEventListener('click',e=>{if(e.target===posterDialog)posterDialog.close();});
+        posterDialog.addEventListener('close',()=>{document.body.style.overflow=posterPreviousOverflow;posterTrigger?.focus({preventScroll:true});});
 
         // --- Gallery & Lightbox Logic (AJUSTE 2) ---
         const galleryEllos = document.getElementById('accordion-ellos');
@@ -53,6 +52,57 @@
         let currentLightboxCategory = "ellos"; // 'ellos' o 'ellas'	
 
         const selectedTalent = new Set();
+        const viewerLike = document.getElementById('viewer-like');
+        const viewerCount = document.getElementById('viewer-count');
+        const viewerSend = document.getElementById('viewer-send');
+        const viewerFlash = document.getElementById('viewer-flash');
+        const viewerStage = document.getElementById('viewer-stage');
+        const viewerCountMain = document.querySelector('#viewer-count .count-main');
+        const viewerCountSub = document.querySelector('#viewer-count .count-sub');
+        let viewerCloseTimer, viewerOpenTimer, viewerTrigger;
+        function currentTalentKey() { return `${currentLightboxCategory}:${galleryData[currentLightboxCategory][currentLightboxPos]}`; }
+        function syncFavorites() {
+          document.querySelectorAll('.casting-fav').forEach(b=>{
+            const on=selectedTalent.has(b.dataset.talentKey);
+            b.setAttribute('aria-pressed',String(on)); b.textContent=on?'♥':'♡';
+            b.setAttribute('aria-label',`${on?'Quitar':'Seleccionar'} ${b.dataset.talentLabel}`);
+          });
+          const on=selectedTalent.has(currentTalentKey());
+          viewerLike.setAttribute('aria-pressed',String(on));
+          viewerLike.setAttribute('aria-label',on?'Quitar de favoritos':'Añadir a favoritos');
+          viewerLike.querySelector('.viewer-heart').textContent=on?'♥':'♡';
+          document.getElementById('viewer-like-label').textContent=on?'SELECCIONADO':'ME GUSTA';
+        }
+        // Respuesta háptica opcional: no afecta la selección si el dispositivo no vibra.
+        function castingHaptic(pattern) {
+          try {
+            if (typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+          } catch (_) { /* El navegador puede bloquear la vibración. */ }
+        }
+        function toggleFavorite(key, fromViewer=false) {
+          if(selectedTalent.has(key)) {
+            selectedTalent.delete(key);
+            castingHaptic(20);
+          }
+          else if(selectedTalent.size<5) {
+            selectedTalent.add(key);
+            castingHaptic(selectedTalent.size===5 ? [40, 65, 40] : 40);
+            if(fromViewer) {viewerFlash.classList.remove('is-popping');void viewerFlash.offsetWidth;viewerFlash.classList.add('is-popping');}
+          } else {
+            document.getElementById('casting-count').textContent='5 / 5 · Quita un favorito para elegir otro';
+            if(viewerCountMain) viewerCountMain.textContent='5 / 5';
+            if(viewerCountSub) viewerCountSub.textContent='quita un favorito';
+            viewerCount.classList.remove('count-alert'); void viewerCount.offsetWidth; viewerCount.classList.add('count-alert');
+            castingHaptic([25, 45, 25]);
+            return;
+          }
+          updateCasting();
+        }
+        viewerLike.addEventListener('click',()=>toggleFavorite(currentTalentKey(),true));
+        viewerFlash.addEventListener('animationend',()=>viewerFlash.classList.remove('is-popping'));
+        viewerFlash.addEventListener('animationstart',()=>{viewerStage.classList.remove('like-glow'); void viewerStage.offsetWidth; viewerStage.classList.add('like-glow');});
+        viewerStage.addEventListener('animationend',e=>{ if(e.animationName==='viewer-like-glow'){ viewerStage.classList.remove('like-glow'); }});
+
         function createAccordionItem(index, type) {
           const folder = type === 'ellos' ? 'h' : 'm';
           const name = type === 'ellos' ? 'Elite' : 'Diosas';
@@ -64,19 +114,23 @@
           const img=div.querySelector('img');
           img.onerror=()=>{img.onerror=()=>{img.onerror=null;div.hidden=true;};img.src=`img/${type}/${folder}${index}.png`;};
           div.querySelector('.casting-photo').onclick=()=>openLightbox(index,type);
-          div.querySelector('.casting-fav').onclick=()=>{
-            const btn=div.querySelector('.casting-fav');
-            if(selectedTalent.has(key)) selectedTalent.delete(key);
-            else if(selectedTalent.size<5) selectedTalent.add(key);
-            else {document.getElementById('casting-count').textContent='Máximo 5 opciones';return;}
-            btn.setAttribute('aria-pressed',String(selectedTalent.has(key)));btn.textContent=selectedTalent.has(key)?'♥':'♡';updateCasting();
-          };return div;
+          const fav=div.querySelector('.casting-fav');
+          fav.dataset.talentKey=key; fav.dataset.talentLabel=label;
+          fav.onclick=()=>toggleFavorite(key);
+          return div;
         }
         function updateCasting(){
-          const n=selectedTalent.size;document.getElementById('casting-count').textContent=`${n} / 5 seleccionados`;
-          const link=document.getElementById('casting-send');link.setAttribute('aria-disabled',String(n!==5));
+          const n=selectedTalent.size;
+          document.getElementById('casting-count').textContent=`${n} / 5 seleccionados`;
+          if(viewerCountMain) viewerCountMain.textContent=`${n} / 5`;
+          if(viewerCountSub) viewerCountSub.textContent=n===5?'listo para enviar':'seleccionados';
+          viewerCount.classList.remove('count-alert');
           const labels=[...selectedTalent].map(k=>{const [type,id]=k.split(':');return `${type==='ellos'?'Elite':'Diosas'} ${String(id).padStart(2,'0')}`;});
-          link.href=n===5?`https://wa.me/525520737605?text=${encodeURIComponent('Hola, quiero consultar disponibilidad para mi evento. Mis cinco opciones son: '+labels.join(', '))}`:'#contact';
+          const href=n===5?`https://wa.me/525520737605?text=${encodeURIComponent('Hola, quiero consultar disponibilidad para mi evento. Mis cinco opciones son: '+labels.join(', '))}`:'#contact';
+          [document.getElementById('casting-send'),viewerSend].forEach(link=>{
+            link.setAttribute('aria-disabled',String(n!==5));link.href=href;
+          });
+          syncFavorites();
         }
         const galleryData = {
 		  ellos: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,20,21,22,23,24,25,26,27,28],
@@ -100,81 +154,94 @@
           document.querySelectorAll('[data-casting]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
           galleryEllos.hidden=btn.dataset.casting!=='ellos';galleryEllas.hidden=btn.dataset.casting!=='ellas';
         }));
-        document.getElementById('casting-clear').onclick=()=>{selectedTalent.clear();document.querySelectorAll('.casting-fav').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='♡';});updateCasting();};
-        document.getElementById('casting-send').onclick=e=>{if(selectedTalent.size!==5){e.preventDefault();return;}track('whatsapp_click',{link_text:'casting_selection'});trackAdsConversion();};
+        document.getElementById('casting-clear').onclick=()=>{selectedTalent.clear();updateCasting();};
+        [document.getElementById('casting-send'),viewerSend].forEach(link=>link.addEventListener('click',e=>{
+          if(selectedTalent.size!==5){e.preventDefault();return;}
+          track('whatsapp_click',{link_text:'casting_selection'});trackAdsConversion();
+        }));
+        updateCasting();
         // Lightbox Functions
         function openLightbox(imageId, category) {
-		  currentLightboxCategory = category;
-		  const list = galleryData[category];
-		  currentLightboxPos = Math.max(0, list.indexOf(imageId));
-
-		  updateLightbox();
-		  lightbox.classList.remove('hidden');
-		  setTimeout(() => lightbox.classList.remove('opacity-0'), 10);
-		  document.body.style.overflow = 'hidden';
-		}
-
-        function closeLightbox() {
-            lightbox.classList.add('opacity-0');
-            setTimeout(() => {
-                lightbox.classList.add('hidden');
-                document.body.style.overflow = ''; 
-            }, 300);
+          clearTimeout(viewerCloseTimer);clearTimeout(viewerOpenTimer);
+          viewerTrigger=document.activeElement;
+          currentLightboxCategory=category;
+          currentLightboxPos=Math.max(0,galleryData[category].indexOf(imageId));
+          updateLightbox();
+          lightbox.classList.remove('hidden'); lightbox.setAttribute('aria-hidden','false');
+          document.body.style.overflow='hidden';
+          document.getElementById('viewer-close').focus({preventScroll:true});
+          viewerOpenTimer=setTimeout(()=>lightbox.classList.remove('opacity-0'),10);
         }
-		
-		// ✅ Cerrar lightbox con ESC
-		document.addEventListener('keydown', (e) => {
-		  if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
-			closeLightbox();
-		  }
-		});
-		
-
-		function updateLightbox() {
-		  const list = galleryData[currentLightboxCategory];
-		  const imageId = list[currentLightboxPos];
-
-		  const folder = currentLightboxCategory === "ellos" ? "h" : "m";
-		  const catFolder = currentLightboxCategory === "ellos" ? "ellos" : "ellas";
-		  const name = currentLightboxCategory === "ellos" ? "Elite" : "Diosas";
-
-		  const webp = `img/${catFolder}/${folder}${imageId}.webp`;
-		  const png  = `img/${catFolder}/${folder}${imageId}.png`;
-
-		  lightboxImg.src = webp;
-		  lightboxImg.onerror = () => {
-			lightboxImg.onerror = null;
-			lightboxImg.src = png;
-		  };
-
-		  lightboxCaption.textContent = `${name} ${String(imageId).padStart(2, "0")}`;
-		}
-
-
-       function nextImage() {
-		  const list = galleryData[currentLightboxCategory];
-		  currentLightboxPos = (currentLightboxPos + 1) % list.length;
-		  updateLightbox();
-		}
-
-		function prevImage() {
-		  const list = galleryData[currentLightboxCategory];
-		  currentLightboxPos = (currentLightboxPos - 1 + list.length) % list.length;
-		  updateLightbox();
-		}
-
-        // Swipe Detection for Mobile
-        let touchStartX = 0;
-        lightbox.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, {passive: true});
-
-        lightbox.addEventListener('touchend', e => {
-            const touchEndX = e.changedTouches[0].screenX;
-            if (touchEndX < touchStartX - 50) nextImage(); // Swipe Left -> Next
-            if (touchEndX > touchStartX + 50) prevImage(); // Swipe Right -> Prev
-        }, {passive: true});
-
+        function closeLightbox() {
+          viewerLastTap=null;viewerTouch=null;
+          clearTimeout(viewerOpenTimer);clearTimeout(viewerCloseTimer);
+          lightbox.classList.add('opacity-0');
+          if(viewerTrigger && viewerTrigger.isConnected) viewerTrigger.focus({preventScroll:true});
+          lightbox.setAttribute('aria-hidden','true');
+          viewerCloseTimer=setTimeout(()=>{lightbox.classList.add('hidden');document.body.style.overflow='';},180);
+        }
+        document.addEventListener('keydown',e=>{
+          if(lightbox.getAttribute('aria-hidden')==='true') return;
+          if(e.key==='Escape'){e.preventDefault();closeLightbox();}
+          if(e.key==='ArrowRight'){e.preventDefault();nextImage();}
+          if(e.key==='ArrowLeft'){e.preventDefault();prevImage();}
+          if(e.key==='Tab') {
+            const focusable=[...lightbox.querySelectorAll('button,a[href]')];
+            const first=focusable[0],last=focusable[focusable.length-1];
+            if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+            else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+          }
+        });
+        function updateLightbox() {
+          viewerLastTap=null;viewerTouch=null;
+          const imageId=galleryData[currentLightboxCategory][currentLightboxPos];
+          const folder=currentLightboxCategory==='ellos'?'h':'m';
+          const name=currentLightboxCategory==='ellos'?'Elite':'Diosas';
+          const label=`${name} ${String(imageId).padStart(2,'0')}`;
+          lightboxImg.onerror=()=>{lightboxImg.onerror=null;lightboxImg.src=`img/${currentLightboxCategory}/${folder}${imageId}.png`;};
+          lightboxImg.src=`img/${currentLightboxCategory}/${folder}${imageId}.webp`;
+          lightboxImg.alt=label; lightboxCaption.textContent=label;
+          viewerFlash.classList.remove('is-popping');updateCasting();
+        }
+        function nextImage(){const list=galleryData[currentLightboxCategory];currentLightboxPos=(currentLightboxPos+1)%list.length;updateLightbox();}
+        function prevImage(){const list=galleryData[currentLightboxCategory];currentLightboxPos=(currentLightboxPos-1+list.length)%list.length;updateLightbox();}
+        let viewerTouch=null;
+        let viewerLastTap=null;
+        let viewerLastTouchEnd=-Infinity;
+        viewerStage.addEventListener('touchstart',e=>{
+          if(e.touches.length!==1){viewerTouch=null;viewerLastTap=null;return;}
+          viewerTouch={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY,t:performance.now()};
+        },{passive:true});
+        viewerStage.addEventListener('touchend',e=>{
+          const now=performance.now();
+          viewerLastTouchEnd=now;
+          if(!viewerTouch)return;
+          const start=viewerTouch;
+          viewerTouch=null;
+          const x=e.changedTouches[0].clientX,y=e.changedTouches[0].clientY;
+          const dx=x-start.x,dy=y-start.y;
+          const adx=Math.abs(dx),ady=Math.abs(dy);
+          const isSwipe=adx>50 && adx>ady*1.3;
+          const isTap=adx<14 && ady<14 && now-start.t<300;
+          if(isSwipe){
+            viewerLastTap=null;
+            if(dx<0)nextImage(); else prevImage();
+          } else if(isTap){
+            const key=currentTalentKey();
+            if(viewerLastTap && now-viewerLastTap.t<320 && viewerLastTap.key===key && Math.hypot(x-viewerLastTap.x,y-viewerLastTap.y)<44){
+              viewerLastTap=null;
+              toggleFavorite(key,true);
+            } else {
+              viewerLastTap={t:now,x,y,key};
+            }
+          } else viewerLastTap=null;
+        },{passive:true});
+        viewerStage.addEventListener('touchcancel',()=>{viewerTouch=null;viewerLastTap=null;},{passive:true});
+        viewerStage.addEventListener('dblclick',e=>{
+          // Evita el dblclick sintético de un doble tap (no deshacer el like).
+          if(e.sourceCapabilities?.firesTouchEvents || performance.now()-viewerLastTouchEnd<800)return;
+          toggleFavorite(currentTalentKey(),true);
+        });
 
         // --- Video Switcher ---
         // --- Video Playlist (20) ---
@@ -434,14 +501,14 @@ function buildWhatsAppMessage() {
   return `${saludo}, quiero solicitar informes acerca de los paquetes.`;
 }
 
-function getWhatsAppUrl(phone) {
-  const msg = buildWhatsAppMessage();
+function getWhatsAppUrl(phone, customMessage) {
+  const msg = customMessage ? `${getGreetingByHour()}, ${customMessage}` : buildWhatsAppMessage();
   return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
 }
 
 document.querySelectorAll(".whatsapp-link").forEach(link => {
   const phone = link.dataset.phone;
-  link.href = getWhatsAppUrl(phone);
+  link.href = getWhatsAppUrl(phone, link.dataset.message);
   link.setAttribute("target", "_blank");
   link.setAttribute("rel", "noopener");
 });
