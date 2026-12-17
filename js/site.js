@@ -72,7 +72,7 @@
         function syncFavorites() {
           document.querySelectorAll('.casting-fav').forEach(b=>{
             const on=selectedTalent.has(b.dataset.talentKey);
-            b.setAttribute('aria-pressed',String(on)); b.textContent=on?'♥':'♡';
+            b.setAttribute('aria-pressed',String(on));
             b.setAttribute('aria-label',`${on?'Quitar':'Seleccionar'} ${b.dataset.talentLabel}`);
           });
           const on=selectedTalent.has(currentTalentKey());
@@ -118,7 +118,7 @@
           const key = `${type}:${index}`;
           const div = document.createElement('article');
           div.className = 'casting-card';
-          div.innerHTML = `<button type="button" class="casting-photo" aria-label="Ampliar ${label}"><img src="img/${type}/${folder}${index}.webp" alt="${label}" loading="lazy" decoding="async"><span class="casting-name">${label}<small>VER PERFIL ↗</small></span></button><button type="button" class="casting-fav" aria-pressed="false" aria-label="Seleccionar ${label}">♡</button>`;
+          div.innerHTML = `<button type="button" class="casting-photo" aria-label="Ampliar ${label}"><img src="img/${type}/${folder}${index}.webp" alt="${label}" loading="lazy" decoding="async"><span class="casting-name">${label}<small>VER PERFIL ↗</small></span></button><button type="button" class="casting-fav" aria-pressed="false" aria-label="Seleccionar ${label}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C12 25 2.5 18 2.5 10.8 2.5 3.8 11 2.1 16 8.1 21 2.1 29.5 3.8 29.5 10.8 29.5 18 20 25 16 28Z"/><path class="heart-shine" d="M7 11c0-2.1 1.5-3.5 3.3-3.7"/></svg></button>`;
           const img=div.querySelector('img');
           img.onerror=()=>{img.onerror=()=>{img.onerror=null;div.hidden=true;};img.src=`img/${type}/${folder}${index}.png`;};
           div.querySelector('.casting-photo').onclick=()=>openLightbox(index,type);
@@ -210,34 +210,63 @@
           lightboxImg.onerror=()=>{lightboxImg.onerror=null;lightboxImg.src=`img/${currentLightboxCategory}/${folder}${imageId}.png`;};
           lightboxImg.src=`img/${currentLightboxCategory}/${folder}${imageId}.webp`;
           lightboxImg.alt=label; lightboxCaption.textContent=label;
-          viewerFlash.classList.remove('is-popping');updateCasting();
+          prepareViewerNeighbors();viewerFlash.classList.remove('is-popping');updateCasting();
         }
-        function nextImage(){const list=galleryData[currentLightboxCategory];currentLightboxPos=(currentLightboxPos+1)%list.length;updateLightbox();}
-        function prevImage(){const list=galleryData[currentLightboxCategory];currentLightboxPos=(currentLightboxPos-1+list.length)%list.length;updateLightbox();}
+        function nextImage(){slideViewer(1);}
+        function prevImage(){slideViewer(-1);}
         // HOT CASTING 2.1 — un solo reconocimiento por gesto.
         let viewerTouch=null;
         let viewerLastTap=null;
         let viewerLastTouchEnd=-Infinity;
         const TAP_INTERVAL=650, TAP_MOVE=30, TAP_DISTANCE=75;
 
-        function resetViewerDrag(){lightboxImg.style.removeProperty('transform');viewerStage.classList.remove('is-dragging');const neighbor=document.getElementById('viewer-neighbor');if(neighbor){neighbor.style.removeProperty('transform');neighbor.style.visibility='hidden';}}
-        function clearViewerGesture(){viewerTouch=null;viewerLastTap=null;resetViewerDrag();}
+        let viewerSliding=false, viewerSlideTimer=null;
+        const viewerPrevious=document.getElementById('viewer-previous');
+        const viewerNext=document.getElementById('viewer-neighbor');
+        function prepareViewerNeighbors(){
+          const list=galleryData[currentLightboxCategory],folder=currentLightboxCategory==='ellos'?'h':'m';
+          for(const [node,dir] of [[viewerPrevious,-1],[viewerNext,1]]){
+            if(!node)continue;
+            const idx=list[(currentLightboxPos+dir+list.length)%list.length];
+            const src='img/'+currentLightboxCategory+'/'+folder+idx+'.webp';
+            node.onerror=()=>{node.onerror=null;node.src=src.replace('.webp','.png');};
+            node.src=src;
+          }
+        }
+        function resetViewerDrag(){
+          clearTimeout(viewerSlideTimer);viewerSliding=false;
+          viewerStage.classList.remove('is-dragging','is-sliding');
+          viewerStage.style.removeProperty('--viewer-x');
+          lightboxImg.style.removeProperty('transform');
+        }
+        function slideViewer(dir){
+          if(viewerSliding)return;
+          viewerSliding=true;viewerLastTap=null;
+          const list=galleryData[currentLightboxCategory];
+          const finish=()=>{
+            currentLightboxPos=(currentLightboxPos+dir+list.length)%list.length;
+            updateLightbox();
+          };
+          if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+          viewerStage.classList.remove('is-dragging');
+          viewerStage.classList.add('is-sliding');
+          requestAnimationFrame(()=>{if(viewerSliding)viewerStage.style.setProperty('--viewer-x',(-dir*viewerStage.clientWidth)+'px');});
+          viewerSlideTimer=setTimeout(finish,280);
+        }
+        function clearViewerGesture(){viewerTouch=null;viewerLastTap=null;if(!viewerSliding)resetViewerDrag();}
         function beginViewerTouch(id,x,y){
+          if(viewerSliding)return;
           if(viewerTouch){clearViewerGesture();return;}
           viewerTouch={id,x,y,t:performance.now(),key:currentTalentKey(),moved:false};
         }
         function moveViewerTouch(id,x,y){
-          if(viewerTouch?.id!==id)return;
+          if(viewerTouch?.id!==id||viewerSliding)return;
           const dx=x-viewerTouch.x,dy=y-viewerTouch.y;
-          if(Math.hypot(dx,dy)>TAP_MOVE) viewerTouch.moved=true;
+          if(Math.hypot(dx,dy)>TAP_MOVE)viewerTouch.moved=true;
           if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
-          const neighbor=document.getElementById('viewer-neighbor');if(!neighbor)return;
-          const list=galleryData[currentLightboxCategory],dir=dx<0?1:-1,idx=list[(currentLightboxPos+dir+list.length)%list.length],folder=currentLightboxCategory==='ellos'?'h':'m';
-          const src=`img/${currentLightboxCategory}/${folder}${idx}.webp`;
-          if(neighbor.getAttribute('src')!==src){neighbor.onerror=()=>{neighbor.onerror=null;neighbor.src=src.replace('.webp','.png');};neighbor.src=src;}
-          viewerStage.classList.add('is-dragging');neighbor.style.visibility='visible';
-          lightboxImg.style.transform=`translateX(${dx}px) rotate(${Math.max(-12,Math.min(12,dx/18))}deg)`;
-          neighbor.style.transform=`translateX(${dx+dir*viewerStage.clientWidth*.86}px) scale(.94)`;
+          viewerStage.classList.add('is-dragging');
+          const w=viewerStage.clientWidth;
+          viewerStage.style.setProperty('--viewer-x',Math.max(-w,Math.min(w,dx))+'px');
         }
         function likeCurrentPhoto(){
           const key=currentTalentKey();
@@ -247,14 +276,15 @@
         function finishViewerTouch(id,x,y){
           const now=performance.now();viewerLastTouchEnd=now;
           if(!viewerTouch || viewerTouch.id!==id)return;
-          const start=viewerTouch;viewerTouch=null;resetViewerDrag();
+          const start=viewerTouch;viewerTouch=null;
           const dx=x-start.x,dy=y-start.y;
-          if(start.key!==currentTalentKey()){viewerLastTap=null;return;}
-          if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3){
+          if(start.key!==currentTalentKey()){viewerLastTap=null;resetViewerDrag();return;}
+          if(Math.abs(dx)>Math.max(45,viewerStage.clientWidth*.13) && Math.abs(dx)>Math.abs(dy)*1.3){
             viewerLastTap=null;
             if(dx<0)nextImage();else prevImage();
             return;
           }
+          resetViewerDrag();
           if(!start.moved && Math.hypot(dx,dy)<=TAP_MOVE && now-start.t<=500){
             if(viewerLastTap && now-viewerLastTap.t<=TAP_INTERVAL && viewerLastTap.key===start.key && Math.hypot(x-viewerLastTap.x,y-viewerLastTap.y)<=TAP_DISTANCE){
               viewerLastTap=null;likeCurrentPhoto();
@@ -287,7 +317,7 @@
           viewerStage.addEventListener('touchcancel',clearViewerGesture,{passive:true});
         }
         viewerStage.addEventListener('dblclick',e=>{
-          // También tolera dblclick generado por el navegador: agregar es idempotente.
+          // Ignora el doble clic sintético posterior al gesto táctil.
           e.preventDefault();
           if(performance.now()-viewerLastTouchEnd<800 || e.sourceCapabilities?.firesTouchEvents)return;
           likeCurrentPhoto();
