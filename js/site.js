@@ -326,7 +326,8 @@
           viewerStage.addEventListener('pointermove',e=>moveViewerTouch(e.pointerId,e.clientX,e.clientY));
           viewerStage.addEventListener('pointerup',e=>{
             if(e.pointerType!=='mouse'){finishViewerTouch(e.pointerId,e.clientX,e.clientY);return;}
-            if(viewerTouch?.moved){finishViewerTouch(e.pointerId,e.clientX,e.clientY);viewerLastTouchEnd=-Infinity;}else{viewerTouch=null;resetViewerDrag();}
+            if(!viewerTouch||viewerSliding)return;
+            if(viewerTouch.moved){finishViewerTouch(e.pointerId,e.clientX,e.clientY);viewerLastTouchEnd=-Infinity;}else{viewerTouch=null;resetViewerDrag();}
           });
           viewerStage.addEventListener('pointercancel',clearViewerGesture);
         }else{
