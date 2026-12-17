@@ -1171,3 +1171,21 @@ body.cinema-active .floating-dock,body.casting-open .floating-dock{visibility:hi
   .viewer-bottom .viewer-hint{grid-column:1/-1;grid-row:3;justify-self:center;text-align:center;max-width:100%;margin:0}
 }
 @media(prefers-reduced-motion:reduce){.viewer-stage.is-sliding #lightbox-img,.viewer-stage.is-sliding #viewer-neighbor,.viewer-stage.is-sliding #viewer-previous,.viewer-stage.is-zoomed #lightbox-img{transition:none!important}#viewer-flash.is-popping{animation:none!important}}
+
+
+/* SHyM 6.5 — recursos fotográficos y logotipos sin rectángulo */
+#main-header img[src*="-transparente"],#mobile-menu .hot-menu-top img[src*="-transparente"],.hot-hero-logo[src*="-transparente"],.hot-footer-brand img[src*="-transparente"]{mix-blend-mode:normal;filter:drop-shadow(0 3px 8px #0006)}
+#mobile-menu .hot-menu-panel{background:linear-gradient(90deg,#090306d9 0%,#0d0408a6 52%,#17070b35 100%),url('../img/hot/backstage.webp') center/cover no-repeat,#17070b}
+.hot-trust-card:has(>.trust-art){display:flow-root;padding:24px 20px}
+.hot-trust-card:has(>.trust-art)>div{display:contents}
+.hot-trust-card>.trust-art{float:right;width:clamp(110px,14vw,185px);height:auto;max-width:44%;margin:-5px -8px 7px 13px;filter:drop-shadow(0 7px 9px #0007)}
+.hot-trust-card.hot-surprise>.trust-art{float:left;width:clamp(180px,25vw,320px);max-width:45%;margin:-8px 26px -12px -10px}
+.hot-trust-card.hot-surprise{min-height:0;padding:30px 22px;background:radial-gradient(ellipse at 18% 55%,#81172a55,transparent 62%),linear-gradient(115deg,#290911,#100509)}
+.hot-surprise .surprise-kicker{margin-top:6px}
+.hot-surprise .surprise-cta{max-width:100%;text-align:center}
+@media(max-width:767px){
+ .hot-trust-card:has(>.trust-art){padding:19px 15px}
+ .hot-trust-card>.trust-art{width:43%;max-width:148px;margin:0 -4px 8px 12px}
+ .hot-trust-card.hot-surprise>.trust-art{float:right;width:45%;max-width:170px;margin:-2px -5px 6px 10px}
+ .hot-surprise .surprise-cta{display:flex;clear:both;width:100%;margin-top:17px}
+}
