@@ -78,7 +78,7 @@
           const on=selectedTalent.has(currentTalentKey());
           viewerLike.setAttribute('aria-pressed',String(on));
           viewerLike.setAttribute('aria-label',on?'Quitar de favoritos':'Añadir a favoritos');
-          viewerLike.querySelector('.viewer-heart').textContent=on?'♥':'♡';
+          // El mismo SVG de la galería conserva su geometría en ambos estados.
           document.getElementById('viewer-like-label').textContent=on?'SELECCIONADO':'ME GUSTA';
         }
         // Respuesta háptica opcional: no afecta la selección si el dispositivo no vibra.
@@ -157,6 +157,31 @@
 
 		galleryData.ellos.forEach(id => galleryEllos.appendChild(createAccordionItem(id, "ellos")));
 		galleryData.ellas.forEach(id => galleryEllas.appendChild(createAccordionItem(id, "ellas")));
+        // Selecciones visuales independientes; no alteran favoritos ni orden del catálogo.
+        (() => {
+          const picks={};
+          for(const cat of ['ellos','ellas']){
+            const all=galleryData[cat], key='shym-cta-last-'+cat;
+            let last=null;
+            try{last=Number(sessionStorage.getItem(key));}catch(_){}
+            const pool=all.filter(id=>id!==last);
+            const id=pool[Math.floor(Math.random()*pool.length)];
+            picks[cat]=id;
+            try{sessionStorage.setItem(key,String(id));}catch(_){}
+          }
+          function assign(img,cat,id){
+            if(!img)return;
+            const src='img/'+cat+'/'+(cat==='ellos'?'h':'m')+id;
+            img.onerror=()=>{img.onerror=null;img.src=src+'.png';};
+            img.src=src+'.webp';
+          }
+          document.querySelectorAll('.hot-final-portraits img').forEach((img,i)=>{const cat=i===0?'ellos':'ellas';assign(img,cat,picks[cat]);});
+          const used={ellos:new Set([picks.ellos]),ellas:new Set([picks.ellas])};
+          document.querySelectorAll('.trust-talent-photos img').forEach((img,i)=>{
+            const cat=i%2===0?'ellos':'ellas', pool=galleryData[cat].filter(id=>!used[cat].has(id));
+            const id=pool[Math.floor(Math.random()*pool.length)];used[cat].add(id);assign(img,cat,id);
+          });
+        })();
 		
 				document.querySelectorAll('[data-casting]').forEach(btn=>btn.addEventListener('click',()=>{
           document.querySelectorAll('[data-casting]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
@@ -251,7 +276,7 @@
           viewerStage.classList.remove('is-dragging');
           viewerStage.classList.add('is-sliding');
           requestAnimationFrame(()=>{if(viewerSliding)viewerStage.style.setProperty('--viewer-x',(-dir*viewerStage.clientWidth)+'px');});
-          viewerSlideTimer=setTimeout(finish,280);
+          viewerSlideTimer=setTimeout(finish,matchMedia('(min-width:960px) and (pointer:fine)').matches?740:280);
         }
         function clearViewerGesture(){viewerTouch=null;viewerLastTap=null;if(!viewerSliding)resetViewerDrag();}
         function beginViewerTouch(id,x,y){
@@ -293,14 +318,15 @@
         }
         if(window.PointerEvent){
           viewerStage.addEventListener('pointerdown',e=>{
-            if(e.pointerType==='mouse')return;
+            if(e.button!==0)return;
             if(!e.isPrimary){clearViewerGesture();return;}
             beginViewerTouch(e.pointerId,e.clientX,e.clientY);
             try{viewerStage.setPointerCapture(e.pointerId);}catch(_){}
           });
           viewerStage.addEventListener('pointermove',e=>moveViewerTouch(e.pointerId,e.clientX,e.clientY));
           viewerStage.addEventListener('pointerup',e=>{
-            if(e.pointerType!=='mouse')finishViewerTouch(e.pointerId,e.clientX,e.clientY);
+            if(e.pointerType!=='mouse'){finishViewerTouch(e.pointerId,e.clientX,e.clientY);return;}
+            if(viewerTouch?.moved){finishViewerTouch(e.pointerId,e.clientX,e.clientY);viewerLastTouchEnd=-Infinity;}else{viewerTouch=null;resetViewerDrag();}
           });
           viewerStage.addEventListener('pointercancel',clearViewerGesture);
         }else{
@@ -386,7 +412,7 @@
           if(!videoPlaylist[i])return;
           cinemaGeneration++;videoEl.pause();loadedIndex=-1;videoEl.removeAttribute('controls');
           sourceEl.removeAttribute('src');videoEl.removeAttribute('src');videoEl.load();
-          setActiveUI(i);setCinemaStatus();cinemaStage.classList.remove('is-playing','is-portrait');cinemaStage.style.removeProperty('--clip-ratio');
+          setActiveUI(i);setCinemaStatus();cinemaStage.classList.remove('is-playing','is-portrait');cinemaStage.style.removeProperty('--clip-ratio');cinemaStage.style.removeProperty('--clip-ar');
           videoEl.poster=videoPlaylist[i].poster;playBtn.hidden=false;
           if(autoplay){playCinema();track('video_select',{index:i,title:videoPlaylist[i].title,category:videoPlaylist[i].cat});}
         }
@@ -397,7 +423,7 @@
           try{await videoEl.play();if(generation!==cinemaGeneration)return;track('video_play',{title:videoPlaylist[activeIndex].title});}
           catch(error){if(generation!==cinemaGeneration)return;playBtn.hidden=false;cinemaStage.classList.remove('is-playing');setCinemaStatus('No se pudo reproducir el video. Toca reproducir para intentar nuevamente.');}
         }
-        videoEl.addEventListener('loadedmetadata',()=>{cinemaStage.classList.toggle('is-portrait',videoEl.videoHeight>videoEl.videoWidth);cinemaStage.style.setProperty('--clip-ratio',`${videoEl.videoWidth} / ${videoEl.videoHeight}`);});
+        videoEl.addEventListener('loadedmetadata',()=>{cinemaStage.classList.toggle('is-portrait',videoEl.videoHeight>videoEl.videoWidth);cinemaStage.style.setProperty('--clip-ratio',`${videoEl.videoWidth} / ${videoEl.videoHeight}`);if(videoEl.videoHeight>0)cinemaStage.style.setProperty('--clip-ar',String(videoEl.videoWidth/videoEl.videoHeight));});
         for(const event of ['playing','pause','ended','error','emptied'])videoEl.addEventListener(event,()=>document.body.classList.toggle('cinema-active',!videoEl.paused&&!videoEl.ended));
         videoEl.addEventListener('playing',()=>{playBtn.hidden=true;cinemaStage.classList.add('is-playing');setCinemaStatus();});
         videoEl.addEventListener('ended',()=>{playBtn.hidden=false;cinemaStage.classList.remove('is-playing');});
