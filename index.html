@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- Tu CSS global -->
 
-<link rel="stylesheet" href="css/site.css?v=20261216-hot6-1">
+<link rel="stylesheet" href="css/site.css?v=20261216-hot6-2">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -259,7 +259,7 @@
     <div id="lightbox" class="casting-viewer hidden opacity-0" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true">
       <div class="viewer-top"><span>SHyM / HOT CASTING</span><button type="button" id="viewer-close" onclick="closeLightbox()" aria-label="Cerrar perfil">×</button></div>
       <div class="viewer-stage" id="viewer-stage">
-        <img id="viewer-neighbor" alt="" aria-hidden="true" draggable="false"><img id="lightbox-img" alt="" draggable="false">
+        <img id="viewer-previous" alt="" aria-hidden="true" draggable="false"><img id="viewer-neighbor" alt="" aria-hidden="true" draggable="false"><img id="lightbox-img" alt="" draggable="false">
         <span id="viewer-flash" aria-hidden="true">♥</span>
       </div>
       <div class="viewer-bottom">
@@ -354,12 +354,11 @@
  <div class="hot-info-wrap">
   <header class="vegas-heading hot-info-heading"><p class="hot-kicker">SHyM / SIN SORPRESAS</p><h2 id="trust-title">TU CONFIANZA <em>ES NUESTRA PRIORIDAD</em></h2><p>Un gran espectáculo comienza con un servicio claro y profesional.</p></header>
   <div class="hot-trust-grid">
-   <article class="hot-trust-card"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>100% profesional</h3><p>Conoce las experiencias de nuestros clientes y consulta nuestras reseñas.</p><a href="#reviews">Ver reseñas <span aria-hidden="true">↗</span></a></div></article>
-   <article class="hot-trust-card"><i class="fa-solid fa-users" aria-hidden="true"></i><div><h3>Talento de nuestro catálogo</h3><p>Selecciona cinco opciones. La agencia asigna al artista entre tus opciones, considerando desempeño, actitud y carisma.</p><a href="#gallery">Elige tu talento <span aria-hidden="true">↗</span></a></div></article>
-   <article class="hot-trust-card"><i class="fa-solid fa-wallet" aria-hidden="true"></i><div><h3>Costos claros</h3><p>El precio se establece al contratar. Los costos reflejan la calidad del servicio y del talento. Consulta las excepciones y extras indicados aquí.</p></div></article>
-   <article class="hot-trust-card"><i class="fa-solid fa-car" aria-hidden="true"></i><div><h3>Transporte incluido</h3><p>No solicitamos otro depósito para el Uber del artista días antes del evento.</p></div></article>
-   <article class="hot-trust-card"><i class="fa-solid fa-receipt" aria-hidden="true"></i><div><h3>Casetas con comprobante</h3><p>Si para agilizar el traslado en CDMX o Estado de México se requiere pasar por casetas, el cliente cubre ese costo contra comprobante.</p></div></article>
-   <article class="hot-trust-card hot-surprise"><i class="fa-solid fa-gift" aria-hidden="true"></i><div><h3>Show sorpresa</h3><p class="hot-extra">+$300 <small>MXN</small></p><p>Si quieres que el artista llegue con el vestuario puesto, solicita este servicio adicional.</p><a href="https://wa.me/525520737605" class="whatsapp-link" data-phone="525520737605" data-message="Quiero consultar el show sorpresa con costo adicional de $300 MXN." target="_blank" rel="noopener">Consultar show sorpresa <span aria-hidden="true">↗</span></a></div></article>
+   <article class="hot-trust-card"><img class="trust-art" src="img/hot/trust-reviews.svg" alt="" loading="lazy" decoding="async"><div><h3>100% profesionales</h3><p>Conoce los comentarios de nuestros clientes y comprueba que somos una agencia seria, 100% profesional y sin engaños.</p><a href="#reviews">Ver reseñas ↗</a></div></article>
+   <article class="hot-trust-card"><img class="trust-art" src="img/hot/trust-talent.svg" alt="" loading="lazy" decoding="async"><div><h3>Talento real de nuestro catálogo</h3><p>Te enviamos a uno de los cinco artistas que elijas de nuestras imágenes. Nuestros costos reflejan la calidad del servicio y de nuestro talento.</p><a href="#gallery">Conoce a nuestros artistas ↗</a></div></article>
+   <article class="hot-trust-card"><img class="trust-art" src="img/hot/trust-transport.svg" alt="" loading="lazy" decoding="async"><div><h3>Costos fijos · Transporte incluido</h3><p>No tienes que dar dinero para otro transporte ni te pedimos un depósito adicional para el Uber del artista días antes de tu evento. Consulta las excepciones y extras aquí indicados.</p></div></article>
+   <article class="hot-trust-card"><img class="trust-art" src="img/hot/trust-toll.svg" alt="" loading="lazy" decoding="async"><div><h3>Casetas con comprobante</h3><p>En CDMX y Estado de México, si es necesario pasar por casetas para agilizar el traslado, el costo corre por cuenta del cliente, siempre que el artista presente el comprobante.</p></div></article>
+   <article class="hot-trust-card hot-surprise"><img class="trust-art" src="img/hot/trust-surprise.svg" alt="" loading="lazy" decoding="async"><div><span class="surprise-kicker">QUE NADIE SE LO ESPERE</span><h3>Show sorpresa</h3><p>Imagina la reacción de tus invitados cuando llegue el artista con su vestuario listo para comenzar el espectáculo.</p><p class="hot-extra">+$300 <small>MXN</small></p><a href="https://wa.me/525520737605" class="whatsapp-link surprise-cta" data-phone="525520737605" data-message="Quiero agregar el show sorpresa de $300 MXN a mi evento." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Quiero el show sorpresa</a></div></article>
   </div>
   <p class="hot-info-note"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Precios aplicables en CDMX y Zona Metropolitana. Cotizamos eventos en toda la República Mexicana. Servicio exclusivo para mayores de edad (+18).</p>
  </div>
@@ -372,9 +371,9 @@
     <h3 class="hot-info-label">DE LA ELECCIÓN AL SHOW</h3>
     <ol class="hot-step-list">
      <li><span class="hot-step-num" aria-hidden="true">01</span><div><h4>Elige tu paquete</h4><p>Consulta disponibilidad con la agencia antes de depositar.</p><a href="#packages">Explorar paquetes ↗</a></div></li>
-     <li><span class="hot-step-num" aria-hidden="true">02</span><div><h4>Aparta tu fecha</h4><p>Realiza el anticipo correspondiente al paquete o evento acordado.</p></div></li>
+     <li><span class="hot-step-num" aria-hidden="true">02</span><div><h4>Aparta tu fecha</h4><p class="booking-highlight"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <strong>ANTICIPO PARA RESERVAR</strong></p><p>Una vez confirmada la disponibilidad, realiza el anticipo correspondiente al paquete o evento acordado.</p></div></li>
      <li><span class="hot-step-num" aria-hidden="true">03</span><div><h4>Confirma los detalles</h4><p><strong>Selecciona 5 artistas obligatoriamente (Ellos, Ellas o mixtos).</strong> Comparte la fecha, hora y dirección completa del evento. La agencia confirmará disponibilidad entre tus opciones.</p><a href="#gallery">Seleccionar mis cinco opciones ↗</a></div></li>
-     <li><span class="hot-step-num" aria-hidden="true">04</span><div><h4>Disfruta tu evento</h4><p>Liquida el resto en efectivo directamente al artista el día del evento.</p></div></li>
+     <li><span class="hot-step-num" aria-hidden="true">04</span><div><h4>Disfruta tu evento</h4><p class="booking-highlight"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> <strong>SALDO EN EFECTIVO</strong></p><p>El día del evento, liquida el resto del importe <strong>directamente al artista, en efectivo.</strong></p></div></li>
     </ol>
    </div>
    <div class="hot-deposit-panel">
@@ -492,7 +491,7 @@
 		</div>
 
   
-   <script src="js/site.js?v=20261216-hot6-1"></script>
+   <script src="js/site.js?v=20261216-hot6-2"></script>
 	
 </body>
 </html>
