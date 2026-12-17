@@ -2,11 +2,11 @@
 <html lang="es-MX" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta name="google-site-verification" content="yd-AYmaao1NL-Qy7TKtNFSYZxz5bVTIQ-_pWdq5yuiE">
 
 	  <!-- Color de barra superior en móvil (Chrome/Android) -->
-	  <meta name="theme-color" content="#050505" />
+	  <meta name="theme-color" content="#100305" />
 
 	  <!-- iOS/Safari (opcional, recomendado) -->
 	  <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,7 +15,7 @@
     <meta name="description" content="Agencia profesional de strippers y bailarinas para despedidas, cumpleaños y eventos en CDMX, Estado de México, Toluca, Pachuca y Puebla. Reserva al WhatsApp 55 2073 7605." />
 	<link rel="canonical" href="https://strippershym-mexico.com.mx/" />
 	<meta name="robots" content="index,follow,max-image-preview:large" />
-	<meta name="theme-color" content="#000000" />
+	
 	<meta property="og:title" content="STRIPPERSHYM | Strippers y bailarinas exclusivos" />
 	<meta property="og:description" content="Agencia profesional de strippers y bailarinas en CDMX, Estado de México, Toluca, Pachuca y Puebla. Reserva al WhatsApp 55 2073 7605." />
 	<meta property="og:type" content="website" />
@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- Tu CSS global -->
 
-<link rel="stylesheet" href="css/site.css?v=20261214-hot2-0">
+<link rel="stylesheet" href="css/site.css?v=20261216-hot5-6">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -177,10 +177,13 @@
 				  <img src="img/hot/logo-compacto.webp" alt="Logo" class="h-10 w-auto object-contain  hover:opacity-80 transition-opacity">
 				</a>	
 
-            <nav class="hidden lg:flex items-center gap-10" aria-label="Navegación principal">
+            <nav class="hidden lg:flex items-center gap-6" aria-label="Navegación principal">
                 <a href="#hero" class="text-[10px] font-bold tracking-editorial uppercase text-white hover:text-lux-gold transition-colors">Portada</a>
                 <a href="#gallery" class="text-[10px] font-bold tracking-editorial uppercase text-white hover:text-lux-gold transition-colors">Talento</a>
                 <a href="#packages" class="text-[10px] font-bold tracking-editorial uppercase text-white hover:text-lux-gold transition-colors">Paquetes</a>
+                <a href="#videos" class="text-[10px] font-bold tracking-editorial uppercase text-white hover:text-lux-gold transition-colors">Videos</a>
+                <a href="#reviews" class="text-[10px] font-bold tracking-editorial uppercase text-white hover:text-lux-gold transition-colors">Reseñas</a>
+                <a href="#booking" class="text-[10px] font-bold tracking-editorial uppercase text-white hover:text-lux-gold transition-colors">Contratación</a>
               <!--  <a href="#contact" class="px-6 py-2 border border-lux-gold/50 text-lux-gold text-[9px] font-bold tracking-editorial hover:bg-lux-gold hover:text-black transition-all uppercase shadow-glow-gold">Reservar</a> -->
 				<a href="#contact"
 					   class="reserve-glow reserve-pulse px-6 py-2 border border-lux-gold/50 text-lux-gold text-[9px] font-bold tracking-editorial
@@ -196,148 +199,51 @@
         </div>
     </header>
 
-     <!-- MOBILE MENU -->
-<!-- MOBILE MENU -->
-<div id="mobile-menu" class="fixed inset-0 z-[60] bg-black/80">
-  <!-- Panel -->
-  <div class="menu-panel relative h-full w-full max-w-[520px] ml-auto border-l border-white/10 bg-black/90 px-10 py-12">
- 
-    <!-- SCANLINE (va aquí, primero) -->
-    <div class="scanline" aria-hidden="true"></div>
-
-    <!-- Close -->
-    <button id="close-menu-btn"
-      class="absolute top-6 right-6 text-white text-4xl font-thin p-4 hover:text-lux-gold">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-
-    <!-- Logo -->
-    <img src="img/hot/logo-compacto.webp" alt="Logo Mobile" class="h-14 mb-12 opacity-80">
-
-    <!-- Nav -->
-    <nav class="flex flex-col gap-7 text-left">
-      <a href="#hero"  class="menu-link text-3xl font-sans font-semibold uppercase tracking-[0.22em] text-white/90 hover:text-lux-gold transition-colors" onclick="toggleMenu()">Portada</a>
-      <a href="#gallery"  class="menu-link text-3xl font-sans font-semibold uppercase tracking-[0.22em] text-white/90 hover:text-lux-gold transition-colors" onclick="toggleMenu()">Talento</a>
-      <a href="#packages"  class="menu-link text-3xl font-sans font-semibold uppercase tracking-[0.22em] text-white/90 hover:text-lux-gold transition-colors" onclick="toggleMenu()">Paquetes</a>
-      <a href="#videos"  class="menu-link text-3xl font-sans font-semibold uppercase tracking-[0.22em] text-white/90 hover:text-lux-gold transition-colors" onclick="toggleMenu()">Clips</a>
-  
-</nav>
-
-    <!-- CTA -->
-    <div class="mt-12">
-          <a href="#contact" onclick="toggleMenu()"
-   class="reserve-glow reserve-pulse shadow-glow-gold block w-full text-center py-4 bg-lux-gold text-black font-bold tracking-[0.25em] uppercase hover:brightness-110 transition">
-  Reservar ahora
-</a>
-      <p class="mt-4 text-[10px] text-white/50 tracking-widest uppercase">+18 · CDMX y Zona Metropolitana · Respuesta inmediata</p>
-    </div>
-
-  </div>
+     <!-- HOT SHOW / MOBILE MENU -->
+<div id="mobile-menu" aria-hidden="true" inert>
+ <div class="menu-panel hot-menu-panel" role="dialog" aria-modal="true" aria-label="Menú principal">
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="hot-menu-top"><a href="#hero" onclick="toggleMenu()"><img src="img/hot/logo-compacto.webp" alt="SHyM"></a><button type="button" id="close-menu-btn" aria-label="Cerrar menú">×</button></div>
+  <p class="hot-menu-kicker">SHyM / HOT SHOW EDITION</p>
+  <nav class="hot-mobile-nav" aria-label="Navegación móvil">
+   <a style="--menu-i:0" href="#hero" onclick="toggleMenu()"><small>01</small> Portada <span class="menu-chevron" aria-hidden="true">›</span></a>
+   <a style="--menu-i:1" href="#gallery" onclick="toggleMenu()"><small>02</small> Talento <span class="menu-chevron" aria-hidden="true">›</span></a>
+   <a style="--menu-i:2" href="#packages" onclick="toggleMenu()"><small>03</small> Paquetes <span class="menu-chevron" aria-hidden="true">›</span></a>
+   <a style="--menu-i:3" href="#videos" onclick="toggleMenu()"><small>04</small> Videos <span class="menu-chevron" aria-hidden="true">›</span></a>
+   <a style="--menu-i:4" href="#reviews" onclick="toggleMenu()"><small>05</small> Reseñas <span class="menu-chevron" aria-hidden="true">›</span></a>
+   <a style="--menu-i:5" href="#booking" onclick="toggleMenu()"><small>06</small> Contratación <span class="menu-chevron" aria-hidden="true">›</span></a>
+  </nav>
+  <a class="hot-menu-reserve" href="#contact" onclick="toggleMenu()"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> RESERVAR AHORA <span>↗</span></a>
+  <p class="hot-menu-note">+18 · CDMX y Zona Metropolitana</p>
+ </div>
 </div>
 
-
-    
-	<main id="main">
-    <!-- HERO SECTION (Magazine Cover Style) -->
-    <section id="hero" class="relative h-screen w-full bg-black overflow-hidden flex flex-col justify-end pb-12 md:pb-20">
-        <h1 class="sr-only">
-		  Strippers y bailarinas profesionales para despedidas y eventos en CDMX | STRIPPERSHYM
-		</h1>
-		<!-- Background Video -->
-        <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-black/40 z-10"></div> <!-- Dimmer -->
-             <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster-mobile.jpg" class="absolute inset-0 w-full h-full object-cover md:hidden">
-			
-                 <source src="video/one_movil.mp4" type="video/mp4">
-            </video>
-            <!-- Desktop Video -->
-            <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" class="absolute inset-0 w-full h-full object-cover hidden md:block">
-			
-                <source src="video/one.mp4" type="video/mp4">
-            </video>
-        </div>
-
-        <!-- Huge Typography Overlay -->
-      <!--   <div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none mix-blend-overlay opacity-30">  -->
-             <!-- AJUSTE 1: Tamaño de fuente más responsivo para evitar cortes -->
-       <!--       <h1 class="text-[20vw] md:text-[18vw] font-serif font-bold text-white leading-none tracking-tighter select-none">HYM</h1>  -->
-      <!--   </div>   -->
-		
-		<div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none mix-blend-overlay opacity-30" aria-hidden="true">
-		  <div class="text-[20vw] md:text-[18vw] font-serif font-bold text-white leading-none tracking-tighter select-none">HYM</div>
-		</div>
-
-        <!-- Content -->
-        <div class="relative z-30 px-6 max-w-7xl mx-auto w-full flex flex-col md:flex-row items-end justify-between gap-8">
-            <div class="max-w-2xl">
-                <div class="flex items-center gap-4 mb-4">
-                    <span class="h-[1px] w-12 bg-lux-gold"></span>
-                    <span class="text-lux-gold text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase">The Exclusive Experience</span>
-                </div>
-                <!-- AJUSTE 1: Títulos responsivos -->
-                <h2 class="text-4xl sm:text-5xl md:text-8xl font-serif text-white leading-[0.9] mb-6">
-                    STRIPPERS<span class="italic text-lux-red font-light">HYM</span>
-                </h2>
-                
-                <p class="text-gray-200 text-xs md:text-lg font-light leading-relaxed max-w-lg border-l-2 border-lux-gold pl-6 py-2 bg-black/30 backdrop-blur-sm">
-                    Si no hay competencia no hay calidad. <br>
-                    <span class="italic text-lux-gold">Una experiencia reservada para pocos.</span>
-                </p>
-            </div>
-
-            <div class="flex flex-col gap-4 items-end">
-                 <a href="#packages" class="px-10 py-4 bg-lux-red text-white text-xs font-bold tracking-editorial uppercase hover:bg-white hover:text-black transition-colors shadow-glow-red text-center">
-                    Ver Paquetes
-                 </a>
-                 <div class="text-white/50 text-[10px] uppercase tracking-widest">
-                    Scroll Down <i class="fa-solid fa-arrow-down ml-2 animate-bounce"></i>
-                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- INTRO TEXT -->
-    <section id="intro" class="py-24 bg-lux-charcoal text-white relative border-b border-white/5">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row gap-16 items-start">
-            <div class="w-full md:w-1/3">
-                <span class="text-lux-red text-xs font-bold tracking-editorial block mb-4 flex items-center gap-2">
-                    <span class="w-8 h-[2px] bg-lux-red"></span> AGENCIA DE STRIPPERS HYM
-                </span>
-                <!-- AJUSTE 1: Títulos responsivos -->
-                <h2 class="text-3xl md:text-5xl font-serif leading-tight mb-6 text-white">
-                    EL ARTE DE LA <br><span class="italic text-lux-gold">SEDUCCIÓN.</span>
-                </h2>
-            </div>
-            
-            <div class="w-full md:w-2/3 space-y-6 text-gray-400 font-light leading-loose text-justify text-sm md:text-base">
-                <p>
-                    <strong class="text-white">STRIPPERS HYM</strong> es una agencia de stripers y bailarinas profesionales en México 100% seria y profesional. Nosotros te brindamos un magnífico servicio para la contratación de strippers para tu despedida de soltera. También contamos con stripers mujeres para tu despedida de soltero o si lo prefieres strippers para despedida mixtas.
-                </p>
-                <p>
-                    Excelente servicio para fiestas de cumpleaños, pasarelas, eventos masivos y todo lo relacionado con entretenimiento visual en Ciudad de México, Estado de México, Toluca, Pachuca, Puebla. Sin duda tenemos a las mejores stripers México para Despedidas de Soltera.
-                </p>
-                <p>
-                    Llevamos el entretenimiento hasta las puertas de tu casa, salones de fiestas, antros, bares, restaurantes y reuniones, además traemos para ti un nuevo concepto donde recorrerás las principales avenidas de la ciudad de México con nuestra divertida fiesta móvil.
-                </p>
-            </div>
-        </div>
-		
-				<div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-		  <div class="border border-white/10 bg-black/20 p-6">
-			<h3 class="text-white font-bold tracking-widest uppercase text-[10px] mb-3">Zonas de servicio</h3>
-			<p class="text-gray-400 leading-relaxed">
-			  Ciudad de México, Estado de México, Toluca, Pachuca y Puebla (otras ciudades previa cotización).
-			</p>
-		  </div>
-		  <div class="border border-white/10 bg-black/20 p-6">
-			<h3 class="text-white font-bold tracking-widest uppercase text-[10px] mb-3">Eventos</h3>
-			<p class="text-gray-400 leading-relaxed">
-			  Despedidas de soltera, soltero y mixtas · Cumpleaños · Eventos privados · Pasarelas · Fiesta móvil.
-			</p>
-		  </div>
-</div>
-
-    </section>
+<main id="main">
+<!-- RED INFERNO / VIDEO HERO -->
+<section id="hero" class="hot-hero">
+ <h1 class="sr-only">Strippers y bailarinas profesionales para despedidas y eventos en CDMX | STRIPPERSHYM</h1>
+ <div class="hot-hero-media" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster-mobile.jpg" class="hot-video-mobile"><source src="video/one_movil.mp4" type="video/mp4"></video>
+  <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" class="hot-video-desktop"><source src="video/one.mp4" type="video/mp4"></video>
+ </div>
+ <div class="hot-hero-shade" aria-hidden="true"></div><div class="hot-hero-beam" aria-hidden="true"></div>
+ <div class="hot-hero-content">
+  <p class="hot-hero-tag"><span></span> AGENCIA DE SHOW Y ENTRETENIMIENTO</p>
+  <img class="hot-hero-logo" src="img/hot/logo-completo.webp" alt="Strippers HyM — Si no hay competencia no hay calidad" fetchpriority="high">
+  <h2>ENCIENDE <em>TU FIESTA.</em></h2>
+  <p class="hot-hero-description">Despedidas · Cumpleaños · Eventos privados · Shows especiales</p>
+  <div class="hot-hero-actions"><a class="hot-hero-primary" href="#gallery">ELIGE TU TALENTO <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="hot-hero-secondary" href="#packages">VER PAQUETES <i class="fa-solid fa-fire" aria-hidden="true"></i></a></div>
+ </div>
+ <a class="hot-hero-scroll" href="#intro" aria-label="Descubre la agencia"><span>DESCUBRE EL SHOW</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a>
+</section>
+<!-- RED INFERNO / PRESENTACIÓN -->
+<section id="intro" class="hot-agency">
+ <div class="hot-agency-strip hot-words"><div class="hot-words-window" aria-label="Atrevidos, seductores, espectaculares, profesionales"><div class="hot-words-track" aria-hidden="true"><div class="hot-words-group"><span>ATREVIDOS</span><i class="fa-solid fa-star" aria-hidden="true"></i><span>SEDUCTORES</span><i class="fa-solid fa-star" aria-hidden="true"></i><span>ESPECTACULARES</span><i class="fa-solid fa-star" aria-hidden="true"></i><span>PROFESIONALES</span><i class="fa-solid fa-star" aria-hidden="true"></i></div><div class="hot-words-group"><span>ATREVIDOS</span><i class="fa-solid fa-star" aria-hidden="true"></i><span>SEDUCTORES</span><i class="fa-solid fa-star" aria-hidden="true"></i><span>ESPECTACULARES</span><i class="fa-solid fa-star" aria-hidden="true"></i><span>PROFESIONALES</span><i class="fa-solid fa-star" aria-hidden="true"></i></div></div></div><button type="button" id="hot-motion-toggle" aria-label="Pausar animaciones decorativas" aria-pressed="false" title="Pausar animaciones decorativas">Ⅱ</button></div>
+ <div class="hot-agency-wrap"><div class="hot-agency-heading"><p>SHyM / LA EXPERIENCIA</p><h2>EL ARTE DE LA <em>SEDUCCIÓN.</em></h2><span class="hot-agency-line" aria-hidden="true"></span></div>
+ <div class="hot-agency-copy"><p><strong>STRIPPERS HYM</strong> es una agencia de strippers y bailarinas profesionales en México, especializada en despedidas de soltera, soltero y mixtas, cumpleaños, pasarelas y eventos privados.</p><p>Llevamos el entretenimiento a casas, salones de fiestas, antros, bares y restaurantes. Descubre también nuestra fiesta móvil por las avenidas de la Ciudad de México.</p><a href="#gallery">CONOCE A NUESTRO TALENTO <span>↗</span></a></div>
+ <div class="hot-agency-card"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><h3>¿DÓNDE ESTAMOS?</h3><p>CDMX, Estado de México, Toluca, Pachuca y Puebla. Otras ciudades previa cotización.</p></div></div>
+ <div class="hot-agency-card"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i><div><h3>TU EVENTO, TU SHOW</h3><p>Despedidas, cumpleaños, eventos privados, pasarelas y fiesta móvil. Servicio para mayores de edad.</p></div></div></div>
+</section>
 
     <section id="gallery" class="hot-casting">
       <div class="hot-wrap">
@@ -358,7 +264,7 @@
       </div>
       <div class="viewer-bottom">
         <p id="lightbox-caption"></p>
-        <p class="viewer-hint">Doble tap si te gusta · Desliza para explorar</p>
+        <p class="viewer-hint">Doble toque para dar like · Desliza para explorar</p>
         <div class="viewer-actions">
           <button type="button" class="viewer-arrow" onclick="prevImage()" aria-label="Perfil anterior">‹</button>
           <button type="button" id="viewer-like" aria-pressed="false" aria-label="Añadir a favoritos"><span class="viewer-heart" aria-hidden="true">♡</span><span id="viewer-like-label">ME GUSTA</span></button>
@@ -407,461 +313,153 @@
  <div class="vegas-card-body"><p class="vegas-card-kicker">ESPECIAL</p><h3>Paquete Rías</h3><p class="vegas-price">$3,500 <small>MXN</small></p><p class="vegas-summary">1 artista + 1 animador · 1 h 30 min</p>
  <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>1 Stripper (Hombre o Mujer)</li><li>1 Animador (animando el evento en todo momento)</li><li>1 hr 30 min show</li><li>Show de Animación 100% profesionales</li><li>Show de baile sensual</li><li>Juegos, concursos y dinámicas</li><li>Fotografías con el striper</li><li>Vestuario profesional</li><li>CHICA O CHICO EXTRA $1500</li></ul></div></details>
  <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Ellas — Paquete Rías ($3,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article></div><div id="details-mixto" class="vegas-grid vegas-mixto" hidden><article class="vegas-card" data-package="Mixto — Despedida Mixta">
- <button class="vegas-art" type="button" data-poster="img/mixto/paq1.webp" data-poster-title="Mixto — Despedida Mixta" aria-label="Ampliar imagen de Mixto — Despedida Mixta"><img src="img/mixto/paq1.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mixto — Despedida Mixta: $3,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <button class="vegas-art" type="button" data-poster="img/mixto/despedida-mixta.webp" data-poster-title="Mixto — Despedida Mixta" aria-label="Ampliar imagen de Mixto — Despedida Mixta"><img src="img/mixto/despedida-mixta.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mixto — Despedida Mixta: $3,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
  <div class="vegas-card-body"><p class="vegas-card-kicker">PAQUETE 1</p><h3>Despedida Mixta</h3><p class="vegas-price">$3,500 <small>MXN</small></p><p class="vegas-summary">1 hombre + 1 mujer · 1 hora</p>
  <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><ul><li>2 Strippers Profesionales 1 Hombre y 1 Mujer</li><li>1 hora de show continuo</li><li>Show de Baile Sensual</li><li>Show muy dinámico</li><li>Animación del evento</li><li>(3) Concursos y Juegos</li><li>Fotografías con los Strippers</li><li>Vestuario fantasía</li></ul></div></details>
  <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Mixto — Despedida Mixta ($3,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Mixto — Payaso y Bombón">
- <button class="vegas-art" type="button" data-poster="img/mixto/paq2.webp" data-poster-title="Mixto — Payaso y Bombón" aria-label="Ampliar imagen de Mixto — Payaso y Bombón"><img src="img/mixto/paq2.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mixto — Payaso y Bombón: Desde $4,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <button class="vegas-art" type="button" data-poster="img/mixto/payaso-y-bombon.webp" data-poster-title="Mixto — Payaso y Bombón" aria-label="Ampliar imagen de Mixto — Payaso y Bombón"><img src="img/mixto/payaso-y-bombon.webp" width="1500" height="1500" loading="lazy" decoding="async" alt="Mixto — Payaso y Bombón: Desde $4,500. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
  <div class="vegas-card-body"><p class="vegas-card-kicker">EXPERIENCIA MIXTA</p><h3>Payaso y Bombón</h3><p class="vegas-price">Desde $4,500 <small>MXN</small></p><p class="vegas-summary">Payaso + 1 o 2 artistas</p>
  <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><p>Payaso + 1 stripper (hombre o mujer), 1 h 45 min: $4,500.</p><p>Payaso + 2 strippers (hombres, mujeres o mixto), 2 horas: $6,000.</p><ul><li>Rutina con improvisación y doble sentido 100% profesional para adultos</li><li>Bastante Diversión</li><li>Trato cordial y respetuoso</li><li>Animación del evento 100% profesional</li><li>Show con baile sensual</li><li>Juegos, concursos y dinámicas</li><li>Interacción con l@s festejad@s e invitad@s</li><li>Caracterización con vestuario profesional</li><li>Música para ambientar</li></ul></div></details>
  <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Mixto — Payaso y Bombón (Desde $4,500 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article><article class="vegas-card" data-package="Mixto — Fiesta Móvil">
- <button class="vegas-art" type="button" data-poster="img/mixto/paq3.webp" data-poster-title="Mixto — Fiesta Móvil" aria-label="Ampliar imagen de Mixto — Fiesta Móvil"><img src="img/mixto/paq3.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Mixto — Fiesta Móvil: Desde $12,000. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
+ <button class="vegas-art" type="button" data-poster="img/mixto/fiesta-movil.webp" data-poster-title="Mixto — Fiesta Móvil" aria-label="Ampliar imagen de Mixto — Fiesta Móvil"><img src="img/mixto/fiesta-movil.webp" width="1500" height="1500" loading="lazy" decoding="async" alt="Mixto — Fiesta Móvil: Desde $12,000. Consulta las características en el texto de la tarjeta."><span class="vegas-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i> Ampliar</span></button>
  <div class="vegas-card-body"><p class="vegas-card-kicker">EXPERIENCIA MIXTA</p><h3>Fiesta Móvil</h3><p class="vegas-price">Desde $12,000 <small>MXN</small></p><p class="vegas-summary">30 o 45 personas · 5 horas</p>
  <details class="vegas-details"><summary>Ver todo lo que incluye <span aria-hidden="true">+</span></summary><div><p>Recorrido por las principales avenidas de la Ciudad de México. Show con 1 stripper opcional.</p><p>30 personas: $12,000 · 45 personas: $15,000.</p><ul><li>5 hrs de servicio</li><li>Capacidad para 30 y 45 personas</li><li>Iluminación en piso y toldo</li><li>10 refrescos de 3 litros</li><li>50 vasos fiesta fluorescentes</li><li>2 bolsas de hielo</li><li>Un mesero</li><li>Un dj que ambientará tu fiesta al gusto y estilo que quieras</li><li>Karaoke</li><li>Punto de partida a elegir</li><li>Bebidas alcohólicas por cuenta del cliente.</li></ul></div></details>
  <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero consultar disponibilidad y reservar Mixto — Fiesta Móvil (Desde $12,000 MXN)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Reservar por WhatsApp</a></div></article></div></div>
   <p class="vegas-note">Precios en MXN aplicables a CDMX y Zona Metropolitana. Otras ubicaciones previa cotización. Exclusivo para mayores de edad (+18).</p>
   <section id="promos" class="vegas-promos" aria-labelledby="promo-title"><header class="vegas-heading"><p class="hot-kicker">BENEFICIOS VIP</p><h2 id="promo-title">PROMOS <em>QUE ENCIENDEN</em></h2><p>Consulta las promociones y elige la que mejor se adapte a tu evento.</p></header><div class="vegas-promo-grid"><article class="vegas-promo"><span class="promo-spark" aria-hidden="true">✦</span><p class="promo-value">−15%</p><h3>RESERVA ANTICIPADA</h3><p>Agenda tu evento con un mes de anticipación.</p><a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero informes sobre el 15% de descuento por reservar con un mes de anticipación." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar promoción</a></article><article class="vegas-promo"><span class="promo-spark" aria-hidden="true">✦</span><p class="promo-value">+20 MIN</p><h3>LUNES A JUEVES</h3><p>Te regalamos 20 minutos adicionales de show.</p><a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero informes sobre la promoción de 20 minutos extra de lunes a jueves." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar promoción</a></article><article class="vegas-promo"><span class="promo-spark" aria-hidden="true">✦</span><p class="promo-value">$1,000</p><h3>SERVICIO EXPRÉS</h3><p>Show de 3 canciones.</p><a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link" data-phone="525520737605" data-message="Quiero informes sobre el servicio exprés de $1,000 MXN (3 canciones)." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar promoción</a></article></div></section>
-  <div class="vegas-terms"><h3>¿Qué incluye la contratación?</h3><p>Talento profesional, dinámica y animación del evento, vestuario temático según paquete y opción de fotos. La reserva se aparta con anticipo y se confirma fecha, zona y tipo de evento por WhatsApp. Entretenimiento adulto; no incluye actividades fuera de lo pactado.</p></div>
+  <div class="vegas-terms"><h3>¿Qué incluye la contratación?</h3><p>Talento profesional, dinámica y animación del evento, vestuario temático según paquete y opción de fotos. La reserva se aparta con anticipo y se confirma fecha, zona y tipo de evento por WhatsApp. Entretenimiento adulto; no incluye actividades fuera de lo pactado.</p><a class="hot-inline-book" href="#booking">Ver anticipos y formas de contratación <span aria-hidden="true">↗</span></a></div>
  </div>
 </section>
 <dialog id="vegas-poster-dialog" class="vegas-poster-dialog" aria-labelledby="vegas-poster-caption"><div class="vegas-dialog-top"><p id="vegas-poster-caption"></p><button type="button" id="vegas-poster-close" aria-label="Cerrar imagen">×</button></div><img id="vegas-poster-image" alt=""><p class="vegas-dialog-hint">Imagen completa del paquete</p></dialog>
 
-    <!-- NEW VIDEOS SECTION (Cinema Scope - Switcher) -->
-  <!-- VIDEOS SECTION (Playlist 20) -->
-		<section id="videos" class="py-32 bg-[#000] overflow-hidden border-t border-white/5">
-		  <div class="max-w-7xl mx-auto px-6">
-			<h2 class="text-center text-3xl font-serif text-white mb-16 italic tracking-widest">
-			  EXPERIENCIA <span class="text-lux-red">EN VIVO</span>
-			</h2>
-
-			<!-- Player -->
-			<div class="relative w-full max-w-5xl mx-auto aspect-video border-y-2 border-lux-gold bg-black shadow-glow-gold group transition-all duration-500">
-			  <video
-				id="cinema-video"
-				class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700"
-				preload="none"
-				playsinline
-				poster="img/videos/poster-default.jpg"
-				 controlsList="nodownload noplaybackrate"
-			  >
-				<source id="video-source" src="" type="video/mp4">
-			  </video>
-
-			  <!-- Play Button -->
-			  <button
-				onclick="playCinema()"
-				id="cinema-play-btn"
-				class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 md:w-24 md:h-24 bg-lux-red/90 rounded-full flex items-center justify-center text-white text-3xl shadow-glow-red hover:scale-110 transition-transform z-20"
-				aria-label="Reproducir video"
-			  >
-				<i class="fa-solid fa-play ml-2"></i>
-			  </button>
-
-			  <!-- Overlay Info -->
-			  <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10 z-20 pointer-events-none">
-				<p class="text-lux-gold text-[10px] tracking-[0.3em] uppercase font-bold mb-1">Ahora Reproduciendo</p>
-				<h3 id="video-title" class="text-2xl md:text-4xl font-serif text-white italic">Selecciona un video</h3>
-			  </div>
-			</div>
-
-			<!-- Playlist -->
-		<!-- Categorías Netflix -->
-				<div class="max-w-5xl mx-auto mt-10 space-y-10">
-
-				  <!-- VIP -->
-				  <div>
-					<div class="flex items-center justify-between mb-3">
-					  <p class="text-white/80 text-xs uppercase tracking-widest">VIP</p>
-					  <p class="text-white/40 text-[10px] uppercase tracking-widest">Desliza • o usa flechas</p>
-					</div>
-
-					<div class="relative">
-					  <!-- Flecha Izq (solo escritorio) -->
-					  <button
-						type="button"
-						data-scroll="playlist-vip"
-						data-dir="-1"
-						class="hidden lg:flex absolute left-[-18px] top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center
-							   bg-black/70 border border-white/15 hover:border-lux-gold text-white/80 hover:text-lux-gold transition"
-						aria-label="Anterior VIP"
-					  >
-						<i class="fa-solid fa-chevron-left"></i>
-					  </button>
-
-					  <!-- Carrusel -->
-					  <div id="playlist-vip" class="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory hide-scroll-bar"></div>
-
-					  <!-- Flecha Der (solo escritorio) -->
-					  <button
-						type="button"
-						data-scroll="playlist-vip"
-						data-dir="1"
-						class="hidden lg:flex absolute right-[-18px] top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center
-							   bg-black/70 border border-white/15 hover:border-lux-gold text-white/80 hover:text-lux-gold transition"
-						aria-label="Siguiente VIP"
-					  >
-						<i class="fa-solid fa-chevron-right"></i>
-					  </button>
-					</div>
-				  </div>
-
-				  <!-- FIESTA -->
-				  <div>
-					<div class="flex items-center justify-between mb-3">
-					  <p class="text-white/80 text-xs uppercase tracking-widest">FIESTA</p>
-					  <p class="text-white/40 text-[10px] uppercase tracking-widest">Desliza • o usa flechas</p>
-					</div>
-
-					<div class="relative">
-					  <button type="button" data-scroll="playlist-fiesta" data-dir="-1"
-						class="hidden lg:flex absolute left-[-18px] top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center
-							   bg-black/70 border border-white/15 hover:border-lux-gold text-white/80 hover:text-lux-gold transition"
-						aria-label="Anterior Fiesta"
-					  >
-						<i class="fa-solid fa-chevron-left"></i>
-					  </button>
-
-					  <div id="playlist-fiesta" class="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory hide-scroll-bar"></div>
-
-					  <button type="button" data-scroll="playlist-fiesta" data-dir="1"
-						class="hidden lg:flex absolute right-[-18px] top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center
-							   bg-black/70 border border-white/15 hover:border-lux-gold text-white/80 hover:text-lux-gold transition"
-						aria-label="Siguiente Fiesta"
-					  >
-						<i class="fa-solid fa-chevron-right"></i>
-					  </button>
-					</div>
-				  </div>
-
-				</div>
-
-		</section>
-
-
- <!-- INFO SECTION (Gold Grid) -->
-<section class="py-24 bg-[#0a0a0a] text-white">
-  <div class="max-w-6xl mx-auto px-6">
-
-    <!-- Mini banda "Nota importante" (premium, sin gritar) -->
-    <div class="mb-10 rounded-xl border border-lux-gold/25 bg-black/40 px-6 py-5">
-      <p class="text-[11px] uppercase tracking-[0.28em] text-lux-gold/80 font-semibold">
-        Nota importante
-      </p>
-      <ul class="mt-3 text-sm text-gray-300 space-y-2 leading-relaxed">
-        <li><span class="text-lux-gold">•</span> Los costos van acorde a la calidad del servicio y de los chicos que manejamos.</li>
-        <li><span class="text-lux-gold">•</span> Los costos aplican solo en CDMX y Zona Metropolitana.</li>
-        <li><span class="text-lux-gold">•</span> Hacemos presupuesto para toda la República.</li>
-      </ul>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-b border-lux-gold/30 divide-y md:divide-y-0 md:divide-x divide-lux-gold/30">
-
-      <!-- Col 1: Reserva / Aparta -->
-      <div class="p-10 text-center hover:bg-black transition-colors group">
-        <i class="fa-solid fa-diamond text-3xl text-gray-600 group-hover:text-lux-gold mb-6 transition-colors"></i>
-
-        <h3 class="text-xl font-serif italic mb-2">Reserva</h3>
-        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-6">
-          Aparta tu fecha con <span class="text-white font-semibold">$500 MXN</span>
-        </p>
-
-        <div class="inline-flex flex-col items-center gap-1 rounded-lg border border-lux-gold/25 bg-black/40 px-5 py-4">
-          <p class="text-xs uppercase tracking-[0.22em] text-gray-400">BBVA Bancomer</p>
-          <p class="text-2xl font-mono text-lux-gold leading-tight">4152-3139-0107-4323</p>
-         </div>
-
-        <p class="text-[10px] text-gray-600 mt-6 tracking-widest uppercase">
-          strippershym-mexico.com.mx
-        </p>
-      </div>
-
-      <!-- Promociones: acceso a la nueva sección -->
-      <div class="p-10 text-center hover:bg-black transition-colors group"><i class="fa-solid fa-star text-3xl text-lux-gold mb-6" aria-hidden="true"></i><h3 class="text-xl font-serif italic mb-2">Promociones</h3><p class="text-sm text-gray-400 mb-4">Consulta los beneficios VIP.</p><a href="#promos" class="text-lux-gold font-bold underline">Ver promociones</a></div>
-
-      <!-- Col 3: Garantía -->
-      <div class="p-10 text-center hover:bg-black transition-colors group">
-        <i class="fa-solid fa-shield-halved text-3xl text-gray-600 group-hover:text-white mb-6 transition-colors"></i>
-
-        <h3 class="text-xl font-serif italic mb-2">Garantía</h3>
-        <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-6">Seguridad Total</p>
-
-        <p class="text-sm font-light text-gray-400 leading-relaxed">
-          Calidad en el servicio
-          Hacemos presupuesto para toda la República.<br>
-          Costos aplican CDMX y Zona Metropolitana.
-        </p>
-      </div>
-
-    </div>
-
-    <!-- Línea “keywords” (opcional). Si no quieres SEO visible, bórrala. -->
-    <p class="mt-10 text-center text-[11px] text-gray-600 tracking-wide">
-      Strippers · Striper México · Agencia de Strippers CDMX · Striper · Agencia de Strippers en México
-    </p>
-
+<!-- FASE 5 — CINEMA EXPERIENCE -->
+<section id="videos" class="hot-cinema" aria-labelledby="cinema-heading">
+ <div class="vegas-wrap cinema-wrap">
+  <header class="vegas-heading cinema-heading"><p class="hot-kicker">SHyM / CINEMA EXPERIENCE</p><h2 id="cinema-heading">EL SHOW <em>EN VIVO</em></h2><p>Descubre nuestros espectáculos y revive la energía de la fiesta.</p></header>
+  <div class="cinema-frame" id="cinema-frame">
+   <div class="cinema-top"><span class="cinema-live"><i aria-hidden="true"></i> SHyM / SHOWTIME</span><span id="cinema-category">VIP · 01 / 21</span></div>
+   <div class="cinema-stage" id="cinema-stage">
+    <video id="cinema-video" preload="none" playsinline controlslist="nodownload noplaybackrate" aria-label="Video del espectáculo"><source id="video-source" type="video/mp4"></video>
+    <button type="button" id="cinema-play-btn" class="cinema-play" aria-label="Reproducir video"><i class="fa-solid fa-play" aria-hidden="true"></i><span>REPRODUCIR</span></button>
+    <p id="cinema-status" class="cinema-status" role="status" hidden></p>
+   </div>
+   <div class="cinema-bottom"><div><span class="cinema-eyebrow">EN PANTALLA</span><h3 id="video-title">Show 1</h3></div><div class="cinema-actions"><button type="button" id="cinema-prev" aria-label="Video anterior">‹</button><button type="button" id="cinema-next" aria-label="Video siguiente">›</button><button type="button" id="cinema-fullscreen" aria-label="Pantalla completa"><i class="fa-solid fa-expand" aria-hidden="true"></i></button></div></div>
   </div>
+  <div class="cinema-library">
+   <div class="cinema-row"><div class="cinema-row-head"><div><span class="cinema-eyebrow">SELECCIÓN EXCLUSIVA</span><h3>SHOWS <em>VIP</em></h3></div><div class="cinema-row-arrows"><button type="button" data-scroll="playlist-vip" data-dir="-1" aria-label="Anterior VIP">‹</button><button type="button" data-scroll="playlist-vip" data-dir="1" aria-label="Siguiente VIP">›</button></div></div><div id="playlist-vip" class="cinema-track"></div></div>
+   <div class="cinema-row"><div class="cinema-row-head"><div><span class="cinema-eyebrow">AMBIENTE Y DIVERSIÓN</span><h3>FIESTA <em>EN ACCIÓN</em></h3></div><div class="cinema-row-arrows"><button type="button" data-scroll="playlist-fiesta" data-dir="-1" aria-label="Anterior Fiesta">‹</button><button type="button" data-scroll="playlist-fiesta" data-dir="1" aria-label="Siguiente Fiesta">›</button></div></div><div id="playlist-fiesta" class="cinema-track"></div></div>
+  </div>
+  <div class="cinema-cta"><a href="#packages">DESCUBRE LOS PAQUETES <span aria-hidden="true">↗</span></a></div>
+ </div>
 </section>
 
+<!-- FASE 3 — confianza y contratación -->
+<section id="important" class="hot-trust" aria-labelledby="trust-title">
+ <div class="hot-info-wrap">
+  <header class="vegas-heading hot-info-heading"><p class="hot-kicker">SHyM / SIN SORPRESAS</p><h2 id="trust-title">TU CONFIANZA <em>ES NUESTRA PRIORIDAD</em></h2><p>Un gran espectáculo comienza con un servicio claro y profesional.</p></header>
+  <div class="hot-trust-grid">
+   <article class="hot-trust-card"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>100% profesional</h3><p>Conoce las experiencias de nuestros clientes y consulta nuestras reseñas.</p><a href="#reviews">Ver reseñas <span aria-hidden="true">↗</span></a></div></article>
+   <article class="hot-trust-card"><i class="fa-solid fa-users" aria-hidden="true"></i><div><h3>Talento de nuestro catálogo</h3><p>Selecciona cinco opciones. La agencia asigna al artista entre tus opciones, considerando desempeño, actitud y carisma.</p><a href="#gallery">Elige tu talento <span aria-hidden="true">↗</span></a></div></article>
+   <article class="hot-trust-card"><i class="fa-solid fa-wallet" aria-hidden="true"></i><div><h3>Costos claros</h3><p>El precio se establece al contratar. Los costos reflejan la calidad del servicio y del talento. Consulta las excepciones y extras indicados aquí.</p></div></article>
+   <article class="hot-trust-card"><i class="fa-solid fa-car" aria-hidden="true"></i><div><h3>Transporte incluido</h3><p>No solicitamos otro depósito para el Uber del artista días antes del evento.</p></div></article>
+   <article class="hot-trust-card"><i class="fa-solid fa-receipt" aria-hidden="true"></i><div><h3>Casetas con comprobante</h3><p>Si para agilizar el traslado en CDMX o Estado de México se requiere pasar por casetas, el cliente cubre ese costo contra comprobante.</p></div></article>
+   <article class="hot-trust-card hot-surprise"><i class="fa-solid fa-gift" aria-hidden="true"></i><div><h3>Show sorpresa</h3><p class="hot-extra">+$300 <small>MXN</small></p><p>Si quieres que el artista llegue con el vestuario puesto, solicita este servicio adicional.</p><a href="https://wa.me/525520737605" class="whatsapp-link" data-phone="525520737605" data-message="Quiero consultar el show sorpresa con costo adicional de $300 MXN." target="_blank" rel="noopener">Consultar show sorpresa <span aria-hidden="true">↗</span></a></div></article>
+  </div>
+  <p class="hot-info-note"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Precios aplicables en CDMX y Zona Metropolitana. Cotizamos eventos en toda la República Mexicana. Servicio exclusivo para mayores de edad (+18).</p>
+ </div>
+</section>
+<section id="booking" class="hot-booking" aria-labelledby="booking-title">
+ <div class="hot-info-wrap">
+  <header class="vegas-heading hot-info-heading"><p class="hot-kicker">SHyM / RESERVA TU SHOW</p><h2 id="booking-title">¿CÓMO APARTAR <em>MI FECHA?</em></h2><p>Tu evento, tu selección y un proceso de contratación sin complicaciones.</p></header>
+  <div class="hot-book-grid">
+   <div class="hot-steps">
+    <h3 class="hot-info-label">DE LA ELECCIÓN AL SHOW</h3>
+    <ol class="hot-step-list">
+     <li><span class="hot-step-num" aria-hidden="true">01</span><div><h4>Elige tu paquete</h4><p>Consulta disponibilidad con la agencia antes de depositar.</p><a href="#packages">Explorar paquetes ↗</a></div></li>
+     <li><span class="hot-step-num" aria-hidden="true">02</span><div><h4>Aparta tu fecha</h4><p>Realiza el anticipo correspondiente al paquete o evento acordado.</p></div></li>
+     <li><span class="hot-step-num" aria-hidden="true">03</span><div><h4>Confirma los detalles</h4><p>Comparte fecha, hora, dirección y cinco opciones de artistas (obligatorias). La agencia seleccionará al artista entre tus opciones.</p><a href="#gallery">Seleccionar mis cinco opciones ↗</a></div></li>
+     <li><span class="hot-step-num" aria-hidden="true">04</span><div><h4>Disfruta tu evento</h4><p>Liquida el resto en efectivo directamente al artista el día del evento.</p></div></li>
+    </ol>
+   </div>
+   <div class="hot-deposit-panel">
+    <p class="hot-info-label">ANTICIPOS PARA RESERVAR</p>
+    <div class="hot-deposits"><div><span>PAQUETE 1</span><strong>$500 <small>MXN</small></strong></div><div><span>PAQUETES 2 Y 3</span><strong>$1,000 <small>MXN</small></strong></div><div><span>EVENTOS FORÁNEOS</span><strong>50% <small>DEL TOTAL</small></strong></div></div>
+    <p class="hot-deposit-note">Para paquetes especiales, confirma el anticipo con la agencia.</p>
+    <div class="hot-bank"><div class="hot-bank-top"><span>BBVA Bancomer</span><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div><p>Datos para transferencia</p><strong id="booking-bank-number">4152-3139-0107-4323</strong><button type="button" id="booking-copy" aria-describedby="booking-copy-status"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar número</button><span id="booking-copy-status" role="status" aria-live="polite"></span></div>
+    <a href="https://wa.me/525520737605" class="vegas-cta whatsapp-link hot-book-cta" data-phone="525520737605" data-message="Quiero confirmar disponibilidad, el anticipo y los datos para contratar un show." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Confirmar mi reserva</a>
+   </div>
+  </div>
+  <aside class="hot-cancel"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><div><h3>Importante: cancelaciones</h3><p>Si el cliente cancela el evento, el anticipo no será reembolsado y se utilizará para cubrir la cancelación de los artistas.</p></div></aside>
+  <p class="hot-info-note">Confirma disponibilidad, importe y datos de pago por el WhatsApp oficial antes de realizar cualquier transferencia.</p>
+ </div>
+</section>
 
 
 	<!-- CTA SECTION (Premium) -->
-		<section id="contact" class="relative py-28 md:py-32 bg-black overflow-hidden border-t border-white/5">
-		  <!-- Background image -->
-		  <div class="absolute inset-0 bg-[url('img/cta.webp')] bg-cover bg-center"></div>
-
-		  <!-- Premium overlays (vignette + gradientes) -->
-		  <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/85"></div>
-		  <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/70"></div>
-		  <div class="absolute inset-0 bg-lux-red/75 mix-blend-multiply"></div>
-
-		  <!-- Soft glow -->
-		  <div class="absolute -inset-24 bg-gradient-to-r from-lux-gold/25 via-lux-red/20 to-lux-gold/25 blur-3xl opacity-40"></div>
-
-		  <!-- Marquee (más sutil) -->
-		  <div class="absolute inset-0 flex items-center opacity-[0.08] pointer-events-none select-none">
-			<div class="whitespace-nowrap animate-marquee text-[18vh] font-bold font-serif italic text-white leading-none">
-			  BOOK NOW  RESERVA AHORA  NO ESPERES  BOOK NOW  RESERVA AHORA  NO ESPERES
-			</div>
-		  </div>
-
-		  <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
-			<p class="text-[10px] md:text-xs tracking-[0.45em] font-bold text-white/90 mb-6 uppercase">
-			  Tu fecha, tu evento, tu noche.
-			</p>
-
-			<h2 class="text-5xl md:text-8xl font-serif text-white mb-8 drop-shadow-2xl">
-			  NO ESPERES<span class="text-lux-gold">.</span>
-			</h2>
-
-			<p class="text-white/80 text-sm md:text-base max-w-2xl mx-auto mb-10 leading-relaxed">
-			  Cotiza en 1 minuto. Confirmamos disponibilidad y te damos opciones según tu zona y evento.
-			</p>
-
-			<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-			  <a href="#"
-   data-phone="525520737605"
-   target="_blank"
-   rel="noopener"
-				 class="whatsapp-link inline-flex items-center justify-center px-12 py-5 bg-black text-white text-xs font-bold tracking-[0.25em] uppercase
-						border border-lux-gold/60 hover:border-lux-gold hover:bg-lux-gold hover:text-black transition-all shadow-glow-gold">
-				<i class="fa-brands fa-whatsapp mr-3 text-lg"></i>
-				Contactar ahora
-			  </a>
-
-			  <a href="#packages"
-				 class="inline-flex items-center justify-center px-12 py-5 bg-white/10 text-white text-xs font-bold tracking-[0.25em] uppercase
-						border border-white/15 hover:border-white/40 hover:bg-white/20 transition-all">
-				Ver paquetes
-				<i class="fa-solid fa-arrow-right ml-3"></i>
-			  </a>
-			</div>
-
-			<!-- Trust chips -->
-			<div class="mt-10 flex flex-wrap gap-2 justify-center text-[10px] uppercase tracking-widest text-white/60">
-			  <span class="px-3 py-2 border border-white/10 bg-black/30">+18</span>
-			  <span class="px-3 py-2 border border-white/10 bg-black/30">CDMX y Zona Metropolitana</span>
-			  <span class="px-3 py-2 border border-white/10 bg-black/30">Respuesta inmediata</span>
-			</div>
-		  </div>
-		</section>
-		
-	
-<section id="reviews" class="py-20 bg-black border-t border-white/5">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="flex items-end justify-between gap-6 mb-10">
-      <div>
-        <span class="text-lux-gold text-[10px] font-bold tracking-[0.4em] uppercase block mb-2">
-          Reseñas
-        </span>
-
-        <h2 class="text-3xl md:text-5xl font-serif text-white leading-tight">
-          Somos la mejor agencia calificada en <span class="italic text-lux-gold">Google.</span>
-        </h2>
-
-        <p class="text-gray-400 mt-4 max-w-2xl leading-relaxed">
-          Da clic en cualquier reseña para ver el perfil completo en Google.
-        </p>
-					<!-- Sello de calificación -->
-			<a href="https://g.co/kgs/kzXsZ7" target="_blank" rel="noopener"
-			   class="mt-6 inline-flex flex-wrap items-center gap-3 border border-white/10 bg-black/30 px-5 py-3
-					  hover:border-lux-gold/40 transition focus:outline-none focus:ring-2 focus:ring-lux-gold/60">
-			  <div class="flex items-center gap-1 text-lux-gold text-sm" aria-hidden="true">
-				<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-			  </div>
-
-			  <span class="text-white font-semibold text-sm">5.0</span>
-			  <span class="text-white/25">•</span>
-
-			  <span class="text-white/70 text-sm">
-				Más de <span class="font-semibold text-white">500</span> reseñas en Google
-			  </span>
-
-			 
-
-			  <span class="ml-1 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-lux-gold font-bold">
-				Ver
-				<i class="fa-solid fa-arrow-up-right-from-square"></i>
-			  </span>
-			</a>
-
-      </div>
-
-      <!-- CTA más llamativo -->
-      <a href="https://g.co/kgs/kzXsZ7" target="_blank" rel="noopener"
-         class="hidden md:inline-flex items-center gap-3 px-9 py-4 bg-lux-gold text-black text-[10px] font-extrabold tracking-[0.35em] uppercase
-                hover:brightness-110 transition shadow-glow-gold border border-lux-gold/60">
-        Ver reseñas en Google
-        <span class="inline-flex items-center justify-center h-7 w-7 bg-black/10 rounded-full">
-          <i class="fa-solid fa-arrow-right"></i>
-        </span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-      <!-- Review 1 (clickeable) -->
-      <a href="https://g.co/kgs/kzXsZ7" target="_blank" rel="noopener"
-         class="group block border border-white/10 bg-black/30 p-7 hover:border-lux-gold/40 transition
-                focus:outline-none focus:ring-2 focus:ring-lux-gold/60">
-        <div class="flex items-start justify-between gap-4 mb-4">
-          <p class="text-white font-semibold leading-tight">Reseña verificada</p>
-          <div class="flex gap-1 text-lux-gold text-xs shrink-0" aria-hidden="true">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-          </div>
-        </div>
-
-        <p class="text-gray-300 text-sm leading-relaxed group-hover:text-gray-200 transition">
-          “Simplemente espectacular. El stripper se lució: divertido, carismático y muy profesional.
-          Hizo que todas pasáramos un momento increíble, con risas, baile y buena vibra de principio a fin.
-          ¡Cien de cien, súper recomendado! 💃😄”
-        </p>
-
-        <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-          <span class="text-[10px] uppercase tracking-widest text-white/40">
-            Google
-          </span>
-
-          <span class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-lux-gold font-bold">
-            Ver más
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </span>
-        </div>
-      </a>
-
-      <!-- Review 2 -->
-      <a href="https://g.co/kgs/kzXsZ7" target="_blank" rel="noopener"
-         class="group block border border-white/10 bg-black/30 p-7 hover:border-lux-gold/40 transition
-                focus:outline-none focus:ring-2 focus:ring-lux-gold/60">
-        <div class="flex items-start justify-between gap-4 mb-4">
-          <p class="text-white font-semibold leading-tight">Reseña verificada</p>
-          <div class="flex gap-1 text-lux-gold text-xs shrink-0" aria-hidden="true">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-          </div>
-        </div>
-
-        <p class="text-gray-300 text-sm leading-relaxed group-hover:text-gray-200 transition">
-          “Fue un bonito evento. Las invitadas estaban muy contentas, fueron respetuosos,
-          y la festejada se divirtió mucho. Los recomendaremos. Mil gracias.”
-        </p>
-
-        <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-          <span class="text-[10px] uppercase tracking-widest text-white/40">Google</span>
-          <span class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-lux-gold font-bold">
-            Ver más
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </span>
-        </div>
-      </a>
-
-      <!-- Review 3 -->
-      <a href="https://g.co/kgs/kzXsZ7" target="_blank" rel="noopener"
-         class="group block border border-white/10 bg-black/30 p-7 hover:border-lux-gold/40 transition
-                focus:outline-none focus:ring-2 focus:ring-lux-gold/60">
-        <div class="flex items-start justify-between gap-4 mb-4">
-          <p class="text-white font-semibold leading-tight">Reseña verificada</p>
-          <div class="flex gap-1 text-lux-gold text-xs shrink-0" aria-hidden="true">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-          </div>
-        </div>
-
-        <p class="text-gray-300 text-sm leading-relaxed group-hover:text-gray-200 transition">
-          “100% recomendable. Desde un inicio muy atenta la persona que atiende, honestos sobre todo,
-          y muy respetuosos. Son dinámicas muy amenas y divertidas.”
-        </p>
-
-        <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
-          <span class="text-[10px] uppercase tracking-widest text-white/40">Google</span>
-          <span class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-lux-gold font-bold">
-            Ver más
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </span>
-        </div>
-      </a>
-
-    </div>
-
-    <!-- CTA mobile -->
-    <div class="mt-10">
-      <a href="https://g.co/kgs/kzXsZ7" target="_blank" rel="noopener"
-         class="md:hidden w-full inline-flex items-center justify-center gap-3 px-9 py-4 bg-lux-gold text-black text-[10px] font-extrabold tracking-[0.35em] uppercase
-                hover:brightness-110 transition shadow-glow-gold border border-lux-gold/60">
-        Ver reseñas en Google
-        <span class="inline-flex items-center justify-center h-7 w-7 bg-black/10 rounded-full">
-          <i class="fa-solid fa-arrow-right"></i>
-        </span>
-      </a>
-
-      <p class="mt-4 text-center text-[10px] uppercase tracking-[0.35em] text-white/35">
-        Da clic y mira todas las reseñas
-      </p>
-    </div>
-
+		<section id="reviews" class="hot-social" aria-labelledby="social-heading">
+ <div class="hot-info-wrap">
+  <div class="vegas-heading hot-info-heading"><p class="hot-kicker">SHyM / SOCIAL PROOF</p><h2 id="social-heading">ELLOS YA VIVIERON <em>LA EXPERIENCIA</em></h2><p>Conoce las opiniones que nuestros clientes han compartido después de sus eventos.</p></div>
+  <article class="social-google" aria-labelledby="google-heading">
+   <div class="social-google-copy"><span class="social-eyebrow">NUESTRA MAYOR RECOMPENSA</span><h3 id="google-heading">TU <em>CONFIANZA.</em></h3><p>Consulta nuestra ficha de Google y descubre lo que opinan quienes nos han contratado.</p><a class="social-google-link" href="https://g.co/kgs/kzXsZ7" target="_blank" rel="noopener">VER RESEÑAS EN GOOGLE <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+   <div class="social-google-score"><span class="social-google-word" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><strong>5.0<small>/ 5</small></strong><div class="social-stars" aria-label="5 de 5 estrellas">★★★★★</div><p><b>586</b> reseñas</p><small>Consulta: 15/12/2026 · No es un contador en tiempo real</small></div>
+  </article>
+  <div id="whatsapp-reviews" class="social-subhead"><div><p class="social-eyebrow"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> MENSAJES DE CLIENTES</p><h3>EXPERIENCIAS <em>REALES</em></h3><p>28 capturas de WhatsApp y 1 de redes sociales. Desliza la baraja y toca una tarjeta para traerla al frente. Toca la central para leerla completa.</p></div><div class="social-controls"><button type="button" id="social-prev" aria-label="Testimonios anteriores">‹</button><button type="button" id="social-next" aria-label="Testimonios siguientes">›</button><button type="button" id="social-auto" aria-label="Pausar giro automático" title="Pausar giro automático"><span aria-hidden="true">Ⅱ</span></button></div></div>
+  <div class="social-track" id="social-track" tabindex="0" aria-label="Baraja giratoria de testimonios">
+<button type="button" class="social-phone" data-review="0" aria-label="Ampliar testimonio 1 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-01.webp?v=5" alt="Captura de comentario de cliente 1, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 01</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="1" aria-label="Ampliar testimonio 2 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-02.webp?v=5" alt="Captura de comentario de cliente 2, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 02</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="2" aria-label="Ampliar testimonio 3 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-03.webp?v=5" alt="Captura de comentario de cliente 3, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 03</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="3" aria-label="Ampliar testimonio 4 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-04.webp?v=5" alt="Captura de comentario de cliente 4, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 04</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="4" aria-label="Ampliar testimonio 5 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-05.webp?v=5" alt="Captura de comentario de cliente 5, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 05</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="5" aria-label="Ampliar testimonio 6 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-06.webp?v=5" alt="Captura de comentario de cliente 6, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 06</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="6" aria-label="Ampliar testimonio 7 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-07.webp?v=5" alt="Captura de comentario de cliente 7, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 07</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="7" aria-label="Ampliar testimonio 8 de 29, Red social"><span class="social-phone-top"><span><i class="fa-solid fa-comments" aria-hidden="true"></i> Red social</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-08.webp?v=5" alt="Captura de comentario de cliente 8, Red social" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 08</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="8" aria-label="Ampliar testimonio 9 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-09.webp?v=5" alt="Captura de comentario de cliente 9, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 09</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="9" aria-label="Ampliar testimonio 10 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-10.webp?v=5" alt="Captura de comentario de cliente 10, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 10</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="10" aria-label="Ampliar testimonio 11 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-11.webp?v=5" alt="Captura de comentario de cliente 11, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 11</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="11" aria-label="Ampliar testimonio 12 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-12.webp?v=5" alt="Captura de comentario de cliente 12, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 12</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="12" aria-label="Ampliar testimonio 13 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-13.webp?v=5" alt="Captura de comentario de cliente 13, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 13</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="13" aria-label="Ampliar testimonio 14 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-14.webp?v=5" alt="Captura de comentario de cliente 14, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 14</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="14" aria-label="Ampliar testimonio 15 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-15.webp?v=5" alt="Captura de comentario de cliente 15, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 15</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="15" aria-label="Ampliar testimonio 16 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-16.webp?v=5" alt="Captura de comentario de cliente 16, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 16</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="16" aria-label="Ampliar testimonio 17 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-17.webp?v=5" alt="Captura de comentario de cliente 17, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 17</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="17" aria-label="Ampliar testimonio 18 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-18.webp?v=5" alt="Captura de comentario de cliente 18, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 18</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="18" aria-label="Ampliar testimonio 19 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-19.webp?v=5" alt="Captura de comentario de cliente 19, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 19</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="19" aria-label="Ampliar testimonio 20 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-20.webp?v=5" alt="Captura de comentario de cliente 20, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 20</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="20" aria-label="Ampliar testimonio 21 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-21.webp?v=5" alt="Captura de comentario de cliente 21, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 21</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="21" aria-label="Ampliar testimonio 22 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-22.webp?v=5" alt="Captura de comentario de cliente 22, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 22</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="22" aria-label="Ampliar testimonio 23 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-23.webp?v=5" alt="Captura de comentario de cliente 23, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 23</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="23" aria-label="Ampliar testimonio 24 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-24.webp?v=5" alt="Captura de comentario de cliente 24, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 24</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="24" aria-label="Ampliar testimonio 25 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-25.webp?v=5" alt="Captura de comentario de cliente 25, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 25</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="25" aria-label="Ampliar testimonio 26 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-26.webp?v=5" alt="Captura de comentario de cliente 26, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 26</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="26" aria-label="Ampliar testimonio 27 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-27.webp?v=5" alt="Captura de comentario de cliente 27, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 27</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="27" aria-label="Ampliar testimonio 28 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-28.webp?v=5" alt="Captura de comentario de cliente 28, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 28</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
+<button type="button" class="social-phone" data-review="28" aria-label="Ampliar testimonio 29 de 29, WhatsApp"><span class="social-phone-top"><span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</span><span class="social-phone-dot" aria-hidden="true"></span></span><span class="social-phone-screen"><img src="img/hot/resenas/resena-29.webp?v=5" alt="Captura de comentario de cliente 29, WhatsApp" loading="lazy" decoding="async"></span><span class="social-phone-bottom"><span>TESTIMONIO 29</span><span>AMPLIAR <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></span></span></button>
   </div>
+  <div class="social-progress"><span id="social-position" aria-live="polite">01 / 29</span><progress id="social-progress-bar" value="1" max="29" aria-label="Posición en testimonios"></progress><span>GIRA PARA EXPLORAR</span></div>
+  <p class="social-privacy-note">Extractos de capturas proporcionadas por la agencia; se retiraron los encabezados de las conversaciones para proteger datos personales.</p>
+  <div class="social-footer"><a href="#contact" class="social-google-link">QUIERO RESERVAR MI SHOW <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+ </div>
+ <dialog id="social-dialog" class="social-dialog" aria-labelledby="social-dialog-title"><div class="social-dialog-top"><span id="social-dialog-title">TESTIMONIO</span><button type="button" id="social-close" aria-label="Cerrar testimonio">×</button></div><div class="social-dialog-stage" id="social-dialog-stage"><img id="social-dialog-img" alt="" draggable="false"></div><div class="social-dialog-nav"><button type="button" id="social-dialog-prev" aria-label="Testimonio anterior">‹</button><span id="social-dialog-count" aria-live="polite"></span><button type="button" id="social-dialog-next" aria-label="Testimonio siguiente">›</button></div><p class="social-dialog-hint">Desliza o usa las flechas para explorar. Imagen sin recortes adicionales.</p></dialog>
 </section>
 
-
-	
-	
+<section id="contact" class="hot-final-cta">
+ <div class="hot-final-marquee" aria-hidden="true"><div><span>BOOK NOW · RESERVA AHORA · NO ESPERES · </span><span>BOOK NOW · RESERVA AHORA · NO ESPERES · </span></div></div>
+ <div class="hot-final-content"><p class="hot-final-kicker">TU FECHA · TU EVENTO · TU NOCHE</p><h2>NO ESPERES<em>.</em><br> <em>ENCIENDE LA FIESTA.</em></h2><p>Cuéntanos qué estás planeando. Consulta disponibilidad y recibe opciones para tu evento.</p><div class="hot-final-actions"><a href="#" data-phone="525520737605" target="_blank" rel="noopener" class="whatsapp-link hot-hero-primary"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> CONTACTAR AHORA</a><a href="#packages" class="hot-hero-secondary">VER PAQUETES <span>↗</span></a></div><small>+18 · CDMX Y ZONA METROPOLITANA · EVENTOS FORÁNEOS PREVIA COTIZACIÓN</small></div>
+</section>
 </main>
 
 		  
 
   <!-- FOOTER -->
-    <footer class="bg-black text-white py-16 px-6 border-t border-gray-900">
-        <div class="max-w-4xl mx-auto flex flex-col items-center gap-8 text-center">
-             <img src="img/hot/logo-compacto.webp" alt="Logo" class="h-10 w-auto  opacity-60">
-             
-             <div class="space-y-2 text-gray-500 text-xs tracking-editorial uppercase">
-                <p>Strippers HyM México</p>
-                <p>Los mejores Stripers y Bailarinas Profesionales</p>
-             </div>
-
-             <div class="flex gap-4 text-[10px] text-gray-600 uppercase tracking-widest">
-                <span>• 100% Profesionales</span>
-                <span>• Show Sensual</span>
-                <span class="text-lux-red font-bold">• NO SEXO</span>
-             </div>
-			 
-			 <nav class="w-full max-w-4xl mx-auto border-y border-white/10 py-6 flex flex-col md:flex-row items-center justify-center gap-6 text-[10px] uppercase tracking-[0.35em]">
-				  <a href="#packages" class="text-gray-600 hover:text-lux-gold transition-colors">Paquetes</a>
-				  <a href="#videos" class="text-gray-600 hover:text-lux-gold transition-colors">Videos</a>
-				  <a href="faq.html" rel="nofollow"  class="text-gray-600 hover:text-lux-gold transition-colors">FAQ</a>
-				  <a href="#contact" class="text-gray-600 hover:text-lux-gold transition-colors">Contacto</a>
-				  <a href="aviso-privacidad.html" rel="nofollow"  class="text-gray-600 hover:text-lux-gold transition-colors">Privacidad</a>
-				</nav>
-
-
-             <div class="flex gap-8 text-2xl pt-4">
-                <a href="#" class="text-gray-600 hover:text-lux-gold transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#" class="text-gray-600 hover:text-lux-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" class="text-gray-600 hover:text-lux-gold transition-colors"><i class="fa-brands fa-tiktok"></i></a>
-            </div>
-
-             <p class="text-[9px] text-gray-800 uppercase tracking-[0.3em] mt-8">
-                &copy; 2026 Strippers Hym · Exclusivo +18
-             </p>
-        </div>
-    </footer>
+<footer class="hot-footer">
+ <div class="hot-footer-grid">
+  <div class="hot-footer-brand"><a href="#hero"><img src="img/hot/logo-completo.webp" alt="Strippers HyM"></a><p>Agencia de show y entretenimiento.<br>Talento profesional para tu evento.</p><span>SI NO HAY COMPETENCIA NO HAY CALIDAD</span></div>
+  <div><h3>EXPLORA EL SHOW</h3><nav aria-label="Navegación de pie de página"><a href="#gallery">Talento</a><a href="#packages">Paquetes y promociones</a><a href="#videos">Videos</a><a href="#reviews">Reseñas</a><a href="#booking">Contratación</a></nav></div>
+  <div><h3>CONTACTO</h3><a class="hot-footer-tel" href="tel:+525520737605"><i class="fa-solid fa-phone" aria-hidden="true"></i> 55 2073 7605</a><a href="#" data-phone="525520737605" class="whatsapp-link hot-footer-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> RESERVA POR WHATSAPP</a><p>CDMX · Estado de México<br>Eventos foráneos previa cotización.</p></div>
+ </div>
+ <div class="hot-footer-rules"><span>+18</span><span>100% PROFESIONALES</span><span>SHOW SENSUAL</span><span>NO SEXO</span></div>
+ <div class="hot-footer-bottom"><p>© 2026 Strippers HyM México</p><nav aria-label="Información legal"><a href="faq.html" rel="nofollow">Preguntas frecuentes</a><a href="aviso-privacidad.html" rel="nofollow">Aviso de privacidad</a></nav></div>
+</footer>
 	
 	
 
@@ -873,7 +471,7 @@
 				<div class="floating-bubble-tail"></div>
 			</div>
 
-						<div class="floating-island">
+						<div class="floating-island" role="group" aria-label="Accesos rápidos">
 				<button id="scroll-up"
 						class="floating-btn floating-btn--top is-idle"
 						aria-label="Volver arriba">
@@ -898,7 +496,7 @@
 		</div>
 
   
-   <script src="js/site.js?v=20261214-hot2-0"></script>
+   <script src="js/site.js?v=20261215-hot5-4"></script>
 	
 </body>
 </html>
