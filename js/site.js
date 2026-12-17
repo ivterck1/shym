@@ -248,6 +248,26 @@
         let viewerSliding=false, viewerSlideTimer=null;
         const viewerPrevious=document.getElementById('viewer-previous');
         const viewerNext=document.getElementById('viewer-neighbor');
+        const viewerZoom=document.getElementById('viewer-zoom');
+        const desktopZoom=matchMedia('(min-width:960px) and (hover:hover) and (pointer:fine)');
+        function setViewerZoom(on){
+          on=Boolean(on&&desktopZoom.matches);
+          viewerStage.classList.toggle('is-zoomed',on);
+          viewerZoom.setAttribute('aria-pressed',String(on));
+          const label=on?'Restaurar tamaño de fotografía':'Acercar fotografía';
+          viewerZoom.setAttribute('aria-label',label);viewerZoom.title=label;
+          viewerStage.style.removeProperty('--zoom-x');viewerStage.style.removeProperty('--zoom-y');
+        }
+        viewerZoom.addEventListener('click',e=>{e.stopPropagation();if(!viewerSliding)setViewerZoom(!viewerStage.classList.contains('is-zoomed'));});
+        desktopZoom.addEventListener('change',()=>setViewerZoom(false));
+        viewerStage.addEventListener('pointermove',e=>{
+          if(!viewerStage.classList.contains('is-zoomed')||e.pointerType!=='mouse')return;
+          const rect=viewerStage.getBoundingClientRect();
+          const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+          const y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));
+          viewerStage.style.setProperty('--zoom-x',((.5-x)*rect.width*.48)+'px');
+          viewerStage.style.setProperty('--zoom-y',((.5-y)*rect.height*.65)+'px');
+        });
         function prepareViewerNeighbors(){
           const list=galleryData[currentLightboxCategory],folder=currentLightboxCategory==='ellos'?'h':'m';
           for(const [node,dir] of [[viewerPrevious,-1],[viewerNext,1]]){
@@ -259,6 +279,7 @@
           }
         }
         function resetViewerDrag(){
+          setViewerZoom(false);
           clearTimeout(viewerSlideTimer);viewerSliding=false;
           viewerStage.classList.remove('is-dragging','is-sliding');
           viewerStage.style.removeProperty('--viewer-x');
@@ -266,6 +287,7 @@
         }
         function slideViewer(dir){
           if(viewerSliding)return;
+          setViewerZoom(false);
           viewerSliding=true;viewerLastTap=null;
           const list=galleryData[currentLightboxCategory];
           const finish=()=>{
@@ -276,11 +298,11 @@
           viewerStage.classList.remove('is-dragging');
           viewerStage.classList.add('is-sliding');
           requestAnimationFrame(()=>{if(viewerSliding)viewerStage.style.setProperty('--viewer-x',(-dir*viewerStage.clientWidth)+'px');});
-          viewerSlideTimer=setTimeout(finish,matchMedia('(min-width:960px) and (pointer:fine)').matches?740:280);
+          viewerSlideTimer=setTimeout(finish,matchMedia('(min-width:960px) and (pointer:fine)').matches?1240:280);
         }
         function clearViewerGesture(){viewerTouch=null;viewerLastTap=null;if(!viewerSliding)resetViewerDrag();}
         function beginViewerTouch(id,x,y){
-          if(viewerSliding)return;
+          if(viewerSliding||viewerStage.classList.contains('is-zoomed'))return;
           if(viewerTouch){clearViewerGesture();return;}
           viewerTouch={id,x,y,t:performance.now(),key:currentTalentKey(),moved:false};
         }
@@ -318,7 +340,7 @@
         }
         if(window.PointerEvent){
           viewerStage.addEventListener('pointerdown',e=>{
-            if(e.button!==0)return;
+            if(e.button!==0||e.target.closest('#viewer-zoom')||viewerStage.classList.contains('is-zoomed'))return;
             if(!e.isPrimary){clearViewerGesture();return;}
             beginViewerTouch(e.pointerId,e.clientX,e.clientY);
             try{viewerStage.setPointerCapture(e.pointerId);}catch(_){}
@@ -346,7 +368,7 @@
         viewerStage.addEventListener('dblclick',e=>{
           // Ignora el doble clic sintético posterior al gesto táctil.
           e.preventDefault();
-          if(performance.now()-viewerLastTouchEnd<800 || e.sourceCapabilities?.firesTouchEvents)return;
+          if(e.target.closest('#viewer-zoom')||viewerSliding||performance.now()-viewerLastTouchEnd<800 || e.sourceCapabilities?.firesTouchEvents)return;
           likeCurrentPhoto();
         });
         viewerLike.addEventListener('click',clearViewerGesture);
