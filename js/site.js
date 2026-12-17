@@ -265,8 +265,10 @@
           const rect=viewerStage.getBoundingClientRect();
           const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
           const y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));
-          viewerStage.style.setProperty('--zoom-x',((.5-x)*rect.width*.48)+'px');
-          viewerStage.style.setProperty('--zoom-y',((.5-y)*rect.height*.65)+'px');
+          const ratio=lightboxImg.naturalWidth/Math.max(1,lightboxImg.naturalHeight)||1;
+          const fitW=Math.min(rect.width,rect.height*ratio),fitH=Math.min(rect.height,rect.width/ratio);
+          viewerStage.style.setProperty('--zoom-x',((.5-x)*Math.max(0,fitW*1.65-rect.width))+'px');
+          viewerStage.style.setProperty('--zoom-y',((.5-y)*Math.max(0,fitH*1.65-rect.height))+'px');
         });
         function prepareViewerNeighbors(){
           const list=galleryData[currentLightboxCategory],folder=currentLightboxCategory==='ellos'?'h':'m';
@@ -298,7 +300,7 @@
           viewerStage.classList.remove('is-dragging');
           viewerStage.classList.add('is-sliding');
           requestAnimationFrame(()=>{if(viewerSliding)viewerStage.style.setProperty('--viewer-x',(-dir*viewerStage.clientWidth)+'px');});
-          viewerSlideTimer=setTimeout(finish,matchMedia('(min-width:960px) and (pointer:fine)').matches?1240:280);
+          viewerSlideTimer=setTimeout(finish,desktopZoom.matches?1240:280);
         }
         function clearViewerGesture(){viewerTouch=null;viewerLastTap=null;if(!viewerSliding)resetViewerDrag();}
         function beginViewerTouch(id,x,y){
