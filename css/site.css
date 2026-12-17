@@ -1189,3 +1189,23 @@ body.cinema-active .floating-dock,body.casting-open .floating-dock{visibility:hi
  .hot-trust-card.hot-surprise>.trust-art{float:right;width:45%;max-width:170px;margin:-2px -5px 6px 10px}
  .hot-surprise .surprise-cta{display:flex;clear:both;width:100%;margin-top:17px}
 }
+
+
+/* SHyM 6.6 — Backstage: reflejo ambiental en movimiento */
+#mobile-menu .hot-menu-panel{isolation:isolate;position:relative}
+#mobile-menu .hot-menu-panel::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 40% 28% at 50% 50%,rgba(255,197,120,.34),rgba(255,114,57,.09) 48%,transparent 80%);
+  background-repeat:no-repeat;background-size:155% 105%;background-position:100% 0%;
+  filter:none;mix-blend-mode:screen;opacity:.64;transform:none;animation:none;
+}
+#mobile-menu .hot-menu-panel::after{pointer-events:none;z-index:0}
+#mobile-menu .hot-menu-panel>.hot-menu-top,#mobile-menu .hot-menu-panel>.hot-menu-kicker,#mobile-menu .hot-menu-panel>.hot-mobile-nav,#mobile-menu .hot-menu-panel>.hot-menu-reserve,#mobile-menu .hot-menu-panel>.hot-menu-note{position:relative;z-index:1}
+#mobile-menu.menu-open .hot-menu-panel::before{animation:shym-backstage-ambient 16s ease-in-out infinite}
+@keyframes shym-backstage-ambient{
+  0%,100%{background-position:100% -10%;opacity:.65}
+  30%{background-position:8% 35%;opacity:.82}
+  60%{background-position:70% 110%;opacity:.5}
+  82%{background-position:100% 55%;opacity:.74}
+}
+@media(prefers-reduced-motion:reduce){#mobile-menu.menu-open .hot-menu-panel::before{animation:none!important;opacity:.45}}
