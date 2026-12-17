@@ -1135,7 +1135,7 @@ body.cinema-active .floating-dock,body.casting-open .floating-dock{visibility:hi
   .viewer-stage.is-dragging{cursor:grabbing}
   .viewer-stage.is-sliding #lightbox-img,.viewer-stage.is-sliding #viewer-neighbor,.viewer-stage.is-sliding #viewer-previous{transition:transform .72s cubic-bezier(.22,.7,.22,1)!important}
 }
-@media(min-width:768px){
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
   .cinema-frame{background:#100508}
   .cinema-stage,.cinema-stage.is-portrait{box-sizing:border-box;width:min(100%,calc(72dvh * var(--clip-ar,1.7777778)));height:auto;max-height:none;aspect-ratio:var(--clip-ratio,16/9);margin-inline:auto;background:#000}
   .cinema-stage video{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain;object-position:center center;transform:none;margin:0}
