@@ -1,0 +1,7 @@
+SHyM Hot Show 2.1 — corrección de gestos.
+Copiar index.html, css/site.css y js/site.js sobre la versión 2.0. Conservar img y video.
+Doble toque/doble clic agrega favorito; tocar el corazón lo quita.
+La vibración depende del navegador y del dispositivo.
+Versiones CSS/JS actualizadas para evitar caché anterior.
+
+Incluye también las imágenes de paquetes de 2.0. Conservar los logotipos, fotos de talento y videos instalados anteriormente.
