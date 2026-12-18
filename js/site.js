@@ -648,7 +648,7 @@ if (bookingCopy) {
       card.setAttribute('aria-label',`${center?'Ampliar':'Seleccionar'} testimonio ${i+1} de ${cards.length}, ${i===7?'Red social':'WhatsApp'}`);
       const label=card.querySelector('.social-phone-bottom span:last-child');
       label.innerHTML=center?'LEER COMPLETO <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>':'SELECCIONAR';
-      if(shown) card.querySelector('img').loading='eager';
+      if(shown && visible) card.querySelector('img').loading='eager';
     });
     position.textContent=`${format(active+1)} / ${cards.length}`; progress.value=active+1;
     previous.disabled=false; next.disabled=false;
@@ -663,7 +663,7 @@ if (bookingCopy) {
   trackEl.addEventListener('pointerup',e=>{if(!deckStart||deckStart.id!==e.pointerId)return;const dx=e.clientX-deckStart.x,dy=e.clientY-deckStart.y;deckStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){ignoreClickUntil=performance.now()+450;select(active+(dx<0?1:-1));}});
   trackEl.addEventListener('pointercancel',()=>{deckStart=null;});
   trackEl.addEventListener('dragstart',e=>e.preventDefault());
-  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.25}).observe(trackEl);}else visible=true;
+  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)render();},{rootMargin:'250px 0px',threshold:0}).observe(trackEl);}else visible=true;
   // Carrusel exclusivamente manual.
   window.addEventListener('resize',render); reduced.addEventListener?.('change',e=>{if(e.matches)stopAuto();});
   updateAuto(); render();
@@ -690,9 +690,6 @@ if (bookingCopy) {
   stage.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
   document.querySelector('.social-google-link[href^="https://g.co/"]').addEventListener('click',()=>track('google_reviews_click',{}));
 })();
-
-// Hero: reproducir solamente la variante visible; respeta movimiento reducido.
-(() => {const m=document.querySelector('.hot-video-mobile'),d=document.querySelector('.hot-video-desktop');if(!m||!d)return;const mq=matchMedia('(max-width:767px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');function sync(){const active=mq.matches?m:d,other=mq.matches?d:m;other.pause();if(rm.matches||document.hidden){active.pause();return;}active.play().catch(()=>{});}mq.addEventListener('change',sync);rm.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync();})();
 
 // Pause decorative marquees without affecting the independent review deck.
 (() => {const b=document.getElementById('hot-motion-toggle');if(!b)return;b.addEventListener('click',()=>{const paused=document.body.classList.toggle('hot-motion-paused');b.setAttribute('aria-pressed',String(paused));b.setAttribute('aria-label',paused?'Reanudar animaciones decorativas':'Pausar animaciones decorativas');b.title=b.getAttribute('aria-label');b.textContent=paused?'▶':'Ⅱ';});})();

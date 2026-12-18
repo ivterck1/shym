@@ -341,8 +341,34 @@
 <section id="hero" class="hot-hero">
  <h1 class="sr-only">Strippers y bailarinas profesionales para despedidas y eventos en CDMX | STRIPPERSHYM</h1>
  <div class="hot-hero-media" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster-mobile.jpg" class="hot-video-mobile"><source src="video/one_movil.mp4?v=8af6c27f" type="video/mp4"></video>
-  <video autoplay muted loop playsinline preload="metadata" poster="img/hero-poster.jpg" class="hot-video-desktop"><source src="video/one.mp4" type="video/mp4"></video>
+  <video muted loop playsinline preload="none" data-src="video/one_movil.mp4?v=8af6c27f" poster="img/hero-poster-mobile-v2.jpg" class="hot-video-mobile"></video>
+  <video muted loop playsinline preload="none" data-src="video/one.mp4" poster="img/hero-poster-desktop-v2.jpg" class="hot-video-desktop"></video>
+  <script>
+(() => {
+  const m=document.querySelector('.hot-video-mobile'),d=document.querySelector('.hot-video-desktop'),hero=document.getElementById('hero');
+  if(!m||!d||!hero)return;
+  const mq=matchMedia('(max-width:767px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');
+  let current=null,visible=true;
+  function release(video){
+    video.autoplay=false; video.pause();
+    if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}
+  }
+  function sync(){
+    const next=mq.matches?m:d;
+    if(current!==next){if(current)release(current);current=next;}
+    if(rm.matches){release(current);return;}
+    if(document.hidden||!visible){current.autoplay=false;current.pause();return;}
+    current.muted=true; current.autoplay=true;
+    if(!current.hasAttribute('src'))current.src=current.dataset.src;
+    current.play().catch(()=>{});
+  }
+  function watch(media){if(media.addEventListener)media.addEventListener('change',sync);else media.addListener(sync);}
+  watch(mq); watch(rm);
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:0}).observe(hero);
+  sync();
+})();
+  </script>
  </div>
  <div class="hot-hero-shade" aria-hidden="true"></div><div class="hot-hero-beam" aria-hidden="true"></div>
  <div class="hot-hero-content">
@@ -609,7 +635,7 @@
 		</div>
 
   
-   <script src="js/site.js?v=20261217-hot6-4"></script>
+   <script src="js/site.js?v=20261218-perf1"></script>
 	
 </body>
 </html>
