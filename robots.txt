@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Search in ChatGPT (separate from GPTBot training)
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://strippershym-mexico.com.mx/sitemap.xml
