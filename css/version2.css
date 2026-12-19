@@ -1,0 +1,17 @@
+/* Version 2: client-provided artwork; shared site layout stays unchanged. */
+.v2-client-card {
+  width:min(100%, 580px);
+  margin:0 auto clamp(24px,4vw,48px);
+}
+.v2-client-card[data-nosnippet] {width:min(100%, 510px)}
+.v2-client-art {
+  aspect-ratio:auto;
+  height:auto;
+  border:1px solid rgba(217,171,77,.42);
+  border-radius:18px;
+  background:#080305;
+  box-shadow:0 16px 52px #0009,0 0 28px rgba(236,39,43,.12);
+}
+.v2-client-art img {height:auto;width:100%;object-fit:contain}
+.v2-client-art:focus-visible {outline:2px solid #ffe8a4;outline-offset:4px}
+@media (max-width:600px){.v2-client-card{width:100%;margin-bottom:24px}.v2-client-art{border-radius:12px}}
