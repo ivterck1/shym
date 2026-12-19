@@ -1,0 +1,11 @@
+{
+  "name": "shym-site",
+  "private": true,
+  "scripts": {
+    "build:css": "node scripts/build-tailwind.cjs",
+    "build:thumbs": "python scripts/build-thumbnails.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

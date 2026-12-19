@@ -111,6 +111,24 @@
         viewerFlash.addEventListener('animationstart',()=>{viewerStage.classList.remove('like-glow'); void viewerStage.offsetWidth; viewerStage.classList.add('like-glow');});
         viewerStage.addEventListener('animationend',e=>{ if(e.animationName==='viewer-like-glow'){ viewerStage.classList.remove('like-glow'); }});
 
+        // Fetch gallery thumbnails only when a card approaches the viewport.
+        const castingPhotoObserver = 'IntersectionObserver' in window
+          ? new IntersectionObserver(entries => {
+              entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                castingPhotoObserver.unobserve(entry.target);
+                loadCastingPhoto(entry.target.querySelector('img'));
+              });
+            }, { rootMargin: '360px 0px', threshold: 0 })
+          : null;
+        function loadCastingPhoto(img) {
+          if (!img || !img.dataset.src) return;
+          const src = img.dataset.src;
+          delete img.dataset.src;
+          if (castingPhotoObserver) img.loading = 'eager';
+          img.src = src;
+        }
+
         function createAccordionItem(index, type) {
           const folder = type === 'ellos' ? 'h' : 'm';
           const name = type === 'ellos' ? 'Elite' : 'Diosas';
@@ -118,9 +136,17 @@
           const key = `${type}:${index}`;
           const div = document.createElement('article');
           div.className = 'casting-card';
-          div.innerHTML = `<button type="button" class="casting-photo" aria-label="Ampliar ${label}"><img src="img/${type}/${folder}${index}.webp" alt="${label}" loading="lazy" decoding="async"><span class="casting-name">${label}<small>VER PERFIL ↗</small></span></button><button type="button" class="casting-fav" aria-pressed="false" aria-label="Seleccionar ${label}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C12 25 2.5 18 2.5 10.8 2.5 3.8 11 2.1 16 8.1 21 2.1 29.5 3.8 29.5 10.8 29.5 18 20 25 16 28Z"/><path class="heart-shine" d="M7 11c0-2.1 1.5-3.5 3.3-3.7"/></svg></button>`;
+          div.innerHTML = `<button type="button" class="casting-photo" aria-label="Ampliar ${label}"><img data-src="img/thumbs/${type}/${folder}${index}.webp" alt="${label}" loading="lazy" decoding="async"><span class="casting-name">${label}<small>VER PERFIL ↗</small></span></button><button type="button" class="casting-fav" aria-pressed="false" aria-label="Seleccionar ${label}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C12 25 2.5 18 2.5 10.8 2.5 3.8 11 2.1 16 8.1 21 2.1 29.5 3.8 29.5 10.8 29.5 18 20 25 16 28Z"/><path class="heart-shine" d="M7 11c0-2.1 1.5-3.5 3.3-3.7"/></svg></button>`;
           const img=div.querySelector('img');
-          img.onerror=()=>{img.onerror=()=>{img.onerror=null;div.hidden=true;};img.src=`img/${type}/${folder}${index}.png`;};
+          img.onerror=()=>{
+            img.onerror=()=>{
+              img.onerror=()=>{img.onerror=null;div.hidden=true;};
+              img.src=`img/${type}/${folder}${index}.png`;
+            };
+            img.src=`img/${type}/${folder}${index}.webp`;
+          };
+          if (castingPhotoObserver) castingPhotoObserver.observe(div);
+          else loadCastingPhoto(img);
           div.querySelector('.casting-photo').onclick=()=>openLightbox(index,type);
           const fav=div.querySelector('.casting-fav');
           fav.dataset.talentKey=key; fav.dataset.talentLabel=label;
