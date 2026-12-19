@@ -1209,3 +1209,10 @@ body.cinema-active .floating-dock,body.casting-open .floating-dock{visibility:hi
   82%{background-position:100% 55%;opacity:.74}
 }
 @media(prefers-reduced-motion:reduce){#mobile-menu.menu-open .hot-menu-panel::before{animation:none!important;opacity:.45}}
+
+/* Responsive first frame: the picture stays behind the selected MP4. */
+.hot-hero-media .hot-hero-poster{position:absolute;display:block;inset:0;width:100%;height:100%}
+.hot-hero-media .hot-hero-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hot-hero-media video{opacity:0;transition:opacity .24s ease}
+.hot-hero-media video.is-hero-playing{opacity:1}
+@media(prefers-reduced-motion:reduce){.hot-hero-media video{transition:none}}

@@ -48,7 +48,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- Tu CSS global -->
 
-<link rel="stylesheet" href="css/site.css?v=20261217-hot6-6">
+<link rel="preload" as="image" href="img/hero-poster-mobile-v3.webp" media="(max-width:767px)" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-poster-desktop-v3.webp" media="(min-width:768px)" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css?v=20261219-hero3">
     <!-- Tailwind CSS -->
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G9X0MPVEY">
@@ -299,23 +301,40 @@
 <section id="hero" class="hot-hero">
  <h1 class="sr-only">Strippers y bailarinas profesionales para despedidas y eventos en CDMX | STRIPPERSHYM</h1>
  <div class="hot-hero-media" aria-hidden="true">
-  <video muted loop playsinline preload="none" data-src="video/one_movil.mp4?v=8af6c27f" poster="img/hero-poster-mobile-v2.jpg" class="hot-video-mobile"></video>
-  <video muted loop playsinline preload="none" data-src="video/one.mp4" poster="img/hero-poster-desktop-v2.jpg" class="hot-video-desktop"></video>
+  <picture class="hot-hero-poster">
+    <source media="(max-width:767px)" srcset="img/hero-poster-mobile-v3.webp" width="576" height="1024" type="image/webp">
+    <img src="img/hero-poster-desktop-v3.webp" width="1024" height="576" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <video muted loop playsinline preload="none" data-src="video/hero-mobile-v3.mp4" class="hot-video-mobile"></video>
+  <video muted loop playsinline preload="none" data-src="video/hero-desktop-v3.mp4" class="hot-video-desktop"></video>
   <script>
 (() => {
   const m=document.querySelector('.hot-video-mobile'),d=document.querySelector('.hot-video-desktop'),hero=document.getElementById('hero');
-  if(!m||!d||!hero)return;
+  const poster=hero?.querySelector('.hot-hero-poster img');
+  if(!m||!d||!hero||!poster)return;
   const mq=matchMedia('(max-width:767px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');
-  let current=null,visible=true;
+  let current=null,visible=true,ready=false,starting=false;
   function release(video){
+    video.classList.remove('is-hero-playing');
     video.autoplay=false; video.pause();
     if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}
+  }
+  function reveal(video){
+    const show=()=>{
+      if(video===current&&video.hasAttribute('src')&&!rm.matches&&!video.paused)video.classList.add('is-hero-playing');
+    };
+    if(typeof video.requestVideoFrameCallback==='function')video.requestVideoFrameCallback(show);
+    else requestAnimationFrame(show);
+  }
+  for(const video of [m,d]){
+    video.addEventListener('playing',()=>reveal(video));
+    video.addEventListener('error',()=>video.classList.remove('is-hero-playing'));
   }
   function sync(){
     const next=mq.matches?m:d;
     if(current!==next){if(current)release(current);current=next;}
     if(rm.matches){release(current);return;}
-    if(document.hidden||!visible){current.autoplay=false;current.pause();return;}
+    if(!ready||document.hidden||!visible){current.autoplay=false;current.pause();return;}
     current.muted=true; current.autoplay=true;
     if(!current.hasAttribute('src'))current.src=current.dataset.src;
     current.play().catch(()=>{});
@@ -324,6 +343,17 @@
   watch(mq); watch(rm);
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:0}).observe(hero);
+  // Paint the matching poster before the MP4 competes for bandwidth.
+  function start(){
+    if(starting)return;
+    starting=true;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ready=true;sync();}));
+  }
+  if(poster.complete)start();
+  else{
+    poster.addEventListener('load',start,{once:true});
+    poster.addEventListener('error',start,{once:true});
+  }
   sync();
 })();
   </script>
