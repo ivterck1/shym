@@ -25,3 +25,16 @@ for category, prefix in (("ellos", "h"), ("ellas", "m")):
         if re.fullmatch(prefix + r"\d+", preview.stem) and preview.stem not in sources:
             preview.unlink()
     print(f"{category}: {len(sources)} thumbnails")
+
+# Package posters use smaller card previews and full art in the modal.
+for name in ("despedida-mixta", "payaso-y-bombon", "fiesta-movil"):
+    poster = root / "img" / "mixto" / (name + ".webp")
+    if not poster.is_file():
+        continue
+    dst = root / "img" / "thumbs" / "mixto"
+    dst.mkdir(parents=True, exist_ok=True)
+    with Image.open(poster) as im:
+        preview = ImageOps.exif_transpose(im).convert("RGB")
+        preview.thumbnail((800, 1200), Image.Resampling.LANCZOS)
+        preview.save(dst / (name + ".webp"), quality=86, method=6)
+    print(f"mixto: {name}")
