@@ -402,7 +402,7 @@
         viewerLike.addEventListener('click',clearViewerGesture);
 
         // --- Video Switcher ---
-        // --- Video Playlist (20) ---
+        // --- Video Playlist (32) ---
 		const ASSET_VERSION = "20260530-02"; // cámbialo cada vez que subas/renombres videos o posters
 
 		const v = (url) => `${url}?v=${ASSET_VERSION}`;
@@ -421,6 +421,11 @@
 		  { title: "Show 9",  cat:"VIP",    src: v("video/video9.mp4"),   poster: v("video/v9.webp")  },
 		  { title: "Show 10", cat:"VIP",    src: v("video/video10.mp4"),  poster: v("video/v10.webp") },
 		  { title: "Show 11", cat:"VIP",    src: v("video/video21.mp4"),  poster: v("video/v10.webp") },
+		  { title: "Show 12", cat:"VIP", src: v("video/video27.mp4"), poster: v("video/v27.webp") },
+		  { title: "Show 13", cat:"VIP", src: v("video/video29.mp4"), poster: v("video/v29.webp") },
+		  { title: "Show 14", cat:"VIP", src: v("video/video34.mp4"), poster: v("video/v34.webp") },
+		  { title: "Show 15", cat:"VIP", src: v("video/video36.mp4"), poster: v("video/v36.webp") },
+		  { title: "Show 16", cat:"VIP", src: v("video/video37.mp4"), poster: v("video/v37.webp") },
 
 		  { title: "Fiesta 1",  cat:"FIESTA", src: v("video/video11.mp4"), poster: v("video/v11.webp") },
 		  { title: "Fiesta 2",  cat:"FIESTA", src: v("video/video12.mp4"), poster: v("video/v12.webp") },
@@ -431,7 +436,13 @@
 		  { title: "Fiesta 7",  cat:"FIESTA", src: v("video/video17.mp4"), poster: v("video/v17.webp") },
 		  { title: "Fiesta 8",  cat:"FIESTA", src: v("video/video18.mp4"), poster: v("video/v18.webp") },
 		  { title: "Fiesta 9",  cat:"FIESTA", src: v("video/video19.mp4"), poster: v("video/v19.webp") },
-		  { title: "Fiesta 10", cat:"FIESTA", src: v("video/video20.mp4"), poster: v("video/v20.webp") }
+		  { title: "Fiesta 10", cat:"FIESTA", src: v("video/video20.mp4"), poster: v("video/v20.webp") },
+		  { title: "Fiesta 11", cat:"FIESTA", src: v("video/video28.mp4"), poster: v("video/v28.webp") },
+		  { title: "Fiesta 12", cat:"FIESTA", src: v("video/video30.mp4"), poster: v("video/v30.webp") },
+		  { title: "Fiesta 13", cat:"FIESTA", src: v("video/video31.mp4"), poster: v("video/v31.webp") },
+		  { title: "Fiesta 14", cat:"FIESTA", src: v("video/video32.mp4"), poster: v("video/v32.webp") },
+		  { title: "Fiesta 15", cat:"FIESTA", src: v("video/video33.mp4"), poster: v("video/v33.webp") },
+		  { title: "Fiesta 16", cat:"FIESTA", src: v("video/video35.mp4"), poster: v("video/v35.webp") }
 		];
 
 
