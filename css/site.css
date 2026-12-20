@@ -1110,9 +1110,21 @@ body.cinema-active .floating-dock,body.casting-open .floating-dock{visibility:hi
 .social-google-word::after,.social-google-copy .social-google-link::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,#ffffff50 47%,#fff9 50%,transparent 65%);transform:translateX(-120%);animation:google-sweep 7s ease-in-out infinite}
 .social-google-word::after{mix-blend-mode:screen;opacity:.65}
 .social-google-copy .social-google-link::after{animation-delay:2s}
-.social-google-score .social-stars{position:relative;animation:google-star-glow 4s ease-in-out infinite alternate}
+.social-google-score .social-stars{position:relative}
+/* Las cinco estrellas se encienden de izquierda a derecha en menos de un segundo. */
+.social-google-score .social-stars>span{display:inline-block;animation-duration:6s;animation-timing-function:ease-out;animation-iteration-count:infinite;animation-fill-mode:both}
+.social-google-score .social-stars>span:nth-child(1){animation-name:google-star-1}
+@keyframes google-star-1{0%,2%{opacity:.28} 4%,96%{opacity:1} 100%{opacity:.28}}
+.social-google-score .social-stars>span:nth-child(2){animation-name:google-star-2}
+@keyframes google-star-2{0%,4%{opacity:.28} 6%,96%{opacity:1} 100%{opacity:.28}}
+.social-google-score .social-stars>span:nth-child(3){animation-name:google-star-3}
+@keyframes google-star-3{0%,6%{opacity:.28} 8%,96%{opacity:1} 100%{opacity:.28}}
+.social-google-score .social-stars>span:nth-child(4){animation-name:google-star-4}
+@keyframes google-star-4{0%,8%{opacity:.28} 10%,96%{opacity:1} 100%{opacity:.28}}
+.social-google-score .social-stars>span:nth-child(5){animation-name:google-star-5}
+@keyframes google-star-5{0%,10%{opacity:.28} 12%,96%{opacity:1} 100%{opacity:.28}}
+@media(prefers-reduced-motion:reduce){.social-google-score .social-stars>span{animation:none!important;opacity:1}}
 @keyframes google-sweep{0%,65%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
-@keyframes google-star-glow{0%{filter:brightness(1)}100%{filter:brightness(1.24);text-shadow:0 2px #ae741c,0 0 18px #f8b94e90}}
 @media(max-width:767px){.hot-trust-grid{grid-template-columns:1fr}.hot-trust-card{gap:14px;padding:18px 13px}.hot-trust-card .trust-art{width:95px}.hot-surprise{flex-direction:column;align-items:stretch;gap:4px}.hot-surprise .trust-art{width:170px;align-self:center}.hot-surprise .surprise-cta{justify-content:center;width:100%}}
 @media(prefers-reduced-motion:reduce){.viewer-stage.is-sliding img,.social-google-word::after,.social-google-copy .social-google-link::after,.social-google-score .social-stars{animation:none!important;transition:none!important}}
 
