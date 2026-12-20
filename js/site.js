@@ -92,17 +92,10 @@
             selectedTalent.delete(key);
             castingHaptic(20);
           }
-          else if(selectedTalent.size<5) {
+          else {
             selectedTalent.add(key);
-            castingHaptic(selectedTalent.size===5 ? [40, 65, 40] : 40);
+            castingHaptic(40);
             if(fromViewer) {viewerFlash.classList.remove('is-popping');void viewerFlash.offsetWidth;viewerFlash.classList.add('is-popping');}
-          } else {
-            document.getElementById('casting-count').textContent='5 / 5 · Quita un favorito para elegir otro';
-            if(viewerCountMain) viewerCountMain.textContent='5 / 5';
-            if(viewerCountSub) viewerCountSub.textContent='quita un favorito';
-            viewerCount.classList.remove('count-alert'); void viewerCount.offsetWidth; viewerCount.classList.add('count-alert');
-            castingHaptic([25, 45, 25]);
-            return;
           }
           updateCasting();
         }
@@ -155,14 +148,16 @@
         }
         function updateCasting(){
           const n=selectedTalent.size;
-          document.getElementById('casting-count').textContent=`${n}/5 favoritos`;
-          if(viewerCountMain) viewerCountMain.textContent=`${n}/5`;
+          const countLabel=`${n} ${n===1?'favorito':'favoritos'}`;
+          document.getElementById('casting-count').textContent=countLabel+(n>5?' · Se envían los primeros 5':'');
+          if(viewerCountMain) viewerCountMain.textContent=countLabel;
           if(viewerCountSub) viewerCountSub.textContent='';
           viewerCount.classList.remove('count-alert');
-          const labels=[...selectedTalent].map(k=>{const [type,id]=k.split(':');return `${type==='ellos'?'Elite':'Diosas'} ${String(id).padStart(2,'0')}`;});
-          const href=n===5?`https://wa.me/525520737605?text=${encodeURIComponent('Hola, quiero consultar disponibilidad para mi evento. Mis cinco opciones son: '+labels.join(', '))}`:'#contact';
+          const labels=[...selectedTalent].slice(0,5).map(k=>{const [type,id]=k.split(':');return `${type==='ellos'?'Elite':'Diosas'} ${String(id).padStart(2,'0')}`;});
+          const message=n>0?'Hola, quiero consultar disponibilidad para mi evento. Mis opciones son: '+labels.join(', '):'Hola, quiero consultar disponibilidad y recibir información para mi evento.';
+          const href=`https://wa.me/525520737605?text=${encodeURIComponent(message)}`;
           [document.getElementById('casting-send'),viewerSend].forEach(link=>{
-            link.setAttribute('aria-disabled',String(n!==5));link.href=href;
+            link.removeAttribute('aria-disabled');link.href=href;
           });
           syncFavorites();
         }
@@ -215,7 +210,6 @@
         }));
         document.getElementById('casting-clear').onclick=()=>{selectedTalent.clear();updateCasting();};
         [document.getElementById('casting-send'),viewerSend].forEach(link=>link.addEventListener('click',e=>{
-          if(selectedTalent.size!==5){e.preventDefault();return;}
           track('whatsapp_click',{link_text:'casting_selection'});trackAdsConversion();
         }));
         updateCasting();
