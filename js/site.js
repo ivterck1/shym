@@ -209,9 +209,6 @@
           galleryEllos.hidden=btn.dataset.casting!=='ellos';galleryEllas.hidden=btn.dataset.casting!=='ellas';
         }));
         document.getElementById('casting-clear').onclick=()=>{selectedTalent.clear();updateCasting();};
-        [document.getElementById('casting-send'),viewerSend].forEach(link=>link.addEventListener('click',e=>{
-          track('whatsapp_click',{link_text:'casting_selection'});trackAdsConversion();
-        }));
         updateCasting();
         // Lightbox Functions
         function openLightbox(imageId, category) {
@@ -563,7 +560,7 @@
 			document.querySelectorAll('a.whatsapp-link, a[href^="https://wa.me/"]').forEach(a => {
 			  a.addEventListener("click", () => {
 				track("whatsapp_click", {
-				  link_text: (a.textContent || "").trim().slice(0, 40),
+				  link_text: (a.id === "casting-send" || a.id === "viewer-send") ? "casting_selection" : (a.textContent || "").trim().slice(0, 40),
 				  href: a.getAttribute("href")
 				});
 				  trackAdsConversion();
